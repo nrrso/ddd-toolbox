@@ -1,0 +1,13 @@
+node_modules
+apps/ddd-toolbox/node_modules
+dist
+tmp
+.git
+.nx/cache
+.nx/workspace-data
+coverage
+.husky
+.vscode
+.claude
+.github
+.cursor

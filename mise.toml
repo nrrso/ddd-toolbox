@@ -1,0 +1,27 @@
+[tools]
+node = "22"
+pnpm = "9"
+
+[tasks.dev]
+description = "Start development server"
+run = "npx nx dev ddd-toolbox"
+
+[tasks.build]
+description = "Build the application"
+run = "npx nx build ddd-toolbox"
+
+[tasks.test]
+description = "Run all unit tests"
+run = "npx nx run-many -t test"
+
+[tasks.lint]
+description = "Lint all projects"
+run = "npx nx run-many -t lint"
+
+[tasks.preview]
+description = "Preview production build"
+run = "npx nx preview ddd-toolbox"
+
+[tasks.install]
+description = "Install dependencies"
+run = "pnpm install"
