@@ -82,6 +82,7 @@ export abstract class PreviewPlacementOnCreateToolUtil extends StateNode {
       this.createShape(id, currentPagePoint, this.getShapeProps(this.entryInfo))
 
       this.onShapePlaced(id)
+      this.editor.setCurrentTool('select')
       return
     }
 
@@ -92,6 +93,7 @@ export abstract class PreviewPlacementOnCreateToolUtil extends StateNode {
 
     // Clean up
     this.shapeId = undefined
+    this.editor.setCurrentTool('select')
   }
 
   override onExit() {

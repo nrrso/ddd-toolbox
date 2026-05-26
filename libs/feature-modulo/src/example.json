@@ -1,0 +1,1486 @@
+{
+  "store": {
+    "page:page": {
+      "id": "page:page",
+      "name": "Seite 1",
+      "index": "a1",
+      "meta": {},
+      "typeName": "page"
+    },
+    "shape:swim-lane": {
+      "x": 30,
+      "y": 20,
+      "rotation": 0,
+      "isLocked": false,
+      "opacity": 1,
+      "meta": {},
+      "id": "shape:swim-lane",
+      "type": "modulo-swim-lane",
+      "props": {
+        "label": "Aktenführende Behörde",
+        "w": 780,
+        "h": 1560
+      },
+      "parentId": "page:page",
+      "index": "a1",
+      "typeName": "shape"
+    },
+    "shape:start": {
+      "x": 370,
+      "y": 80,
+      "rotation": 0,
+      "isLocked": false,
+      "opacity": 1,
+      "meta": {},
+      "id": "shape:start",
+      "type": "modulo-control",
+      "props": {
+        "controlType": "nachricht",
+        "notes": "Antrag auf Akteneinsicht eingegangen"
+      },
+      "parentId": "page:page",
+      "index": "a2g6k7dV",
+      "typeName": "shape"
+    },
+    "shape:s01": {
+      "x": 350,
+      "y": 190,
+      "rotation": 0,
+      "isLocked": false,
+      "opacity": 1,
+      "meta": {},
+      "id": "shape:s01",
+      "type": "modulo-activity",
+      "props": {
+        "activityType": "entgegen-annehmen",
+        "backSideData": {},
+        "notes": "Antrag auf Akteneinsicht nach §29 VwVfG entgegennehmen"
+      },
+      "parentId": "page:page",
+      "index": "a3gP2MjV",
+      "typeName": "shape"
+    },
+    "shape:s02": {
+      "x": 350,
+      "y": 320,
+      "rotation": 0,
+      "isLocked": false,
+      "opacity": 1,
+      "meta": {},
+      "id": "shape:s02",
+      "type": "modulo-activity",
+      "props": {
+        "activityType": "pruefen-formell",
+        "backSideData": {},
+        "notes": "Sprache der eingereichten Unterlagen prüfen"
+      },
+      "parentId": "page:page",
+      "index": "a4f7v0rV",
+      "typeName": "shape"
+    },
+    "shape:s03": {
+      "x": 350,
+      "y": 450,
+      "rotation": 0,
+      "isLocked": false,
+      "opacity": 1,
+      "meta": {},
+      "id": "shape:s03",
+      "type": "modulo-activity",
+      "props": {
+        "activityType": "pruefen-formell",
+        "backSideData": {},
+        "notes": "Sachliche und örtliche Zuständigkeit prüfen"
+      },
+      "parentId": "page:page",
+      "index": "a5vXnqPV",
+      "typeName": "shape"
+    },
+    "shape:g01": {
+      "x": 370,
+      "y": 580,
+      "rotation": 0,
+      "isLocked": false,
+      "opacity": 1,
+      "meta": {},
+      "id": "shape:g01",
+      "type": "modulo-control",
+      "props": {
+        "controlType": "oder",
+        "notes": "Zuständig?"
+      },
+      "parentId": "page:page",
+      "index": "a6NP8DkV",
+      "typeName": "shape"
+    },
+    "shape:s04": {
+      "x": 350,
+      "y": 690,
+      "rotation": 0,
+      "isLocked": false,
+      "opacity": 1,
+      "meta": {},
+      "id": "shape:s04",
+      "type": "modulo-activity",
+      "props": {
+        "activityType": "pruefen-formell",
+        "backSideData": {},
+        "notes": "Antragsberechtigung prüfen, ggf. Vollmacht nachfordern"
+      },
+      "parentId": "page:page",
+      "index": "a7A7RCjV",
+      "typeName": "shape"
+    },
+    "shape:s05": {
+      "x": 350,
+      "y": 820,
+      "rotation": 0,
+      "isLocked": false,
+      "opacity": 1,
+      "meta": {},
+      "id": "shape:s05",
+      "type": "modulo-subprocess",
+      "props": {
+        "subProcessType": "entscheiden-mit-spielraum",
+        "notes": "Ausschlussgründe prüfen:\n• Beeinträchtigung der ordnungsgemäßen Aufgabenerfüllung\n• Nachteile für das Wohl des Staates\n• Geheimhaltungsinteressen"
+      },
+      "parentId": "page:page",
+      "index": "a8LdTfXV",
+      "typeName": "shape"
+    },
+    "shape:s06": {
+      "x": 350,
+      "y": 950,
+      "rotation": 0,
+      "isLocked": false,
+      "opacity": 1,
+      "meta": {},
+      "id": "shape:s06",
+      "type": "modulo-activity",
+      "props": {
+        "activityType": "entscheiden-beurteilen",
+        "backSideData": {},
+        "notes": "Über die Gewährung des Akteneinsichtsrechts entscheiden"
+      },
+      "parentId": "page:page",
+      "index": "a9ZzNp0G",
+      "typeName": "shape"
+    },
+    "shape:g02": {
+      "x": 370,
+      "y": 1080,
+      "rotation": 0,
+      "isLocked": false,
+      "opacity": 1,
+      "meta": {},
+      "id": "shape:g02",
+      "type": "modulo-control",
+      "props": {
+        "controlType": "oder",
+        "notes": "Wird Akteneinsicht gewährt?"
+      },
+      "parentId": "page:page",
+      "index": "aAohYGNV",
+      "typeName": "shape"
+    },
+    "shape:s07": {
+      "x": 110,
+      "y": 1210,
+      "rotation": 0,
+      "isLocked": false,
+      "opacity": 1,
+      "meta": {},
+      "id": "shape:s07",
+      "type": "modulo-activity",
+      "props": {
+        "activityType": "erstellen-anlegen",
+        "backSideData": {},
+        "notes": "Ablehnungsschreiben erstellen"
+      },
+      "parentId": "page:page",
+      "index": "aBMJvFkV",
+      "typeName": "shape"
+    },
+    "shape:s08": {
+      "x": 110,
+      "y": 1340,
+      "rotation": 0,
+      "isLocked": false,
+      "opacity": 1,
+      "meta": {},
+      "id": "shape:s08",
+      "type": "modulo-activity",
+      "props": {
+        "activityType": "uebermitteln-bekanntgeben",
+        "backSideData": {},
+        "notes": "Ablehnungsschreiben an Antragsteller übermitteln"
+      },
+      "parentId": "page:page",
+      "index": "aCewPDxV",
+      "typeName": "shape"
+    },
+    "shape:end-rejected": {
+      "x": 130,
+      "y": 1470,
+      "rotation": 0,
+      "isLocked": false,
+      "opacity": 1,
+      "meta": {},
+      "id": "shape:end-rejected",
+      "type": "modulo-control",
+      "props": {
+        "controlType": "ende",
+        "notes": "Akteneinsicht abgelehnt"
+      },
+      "parentId": "page:page",
+      "index": "aDzkrSVl",
+      "typeName": "shape"
+    },
+    "shape:s09": {
+      "x": 550,
+      "y": 1210,
+      "rotation": 0,
+      "isLocked": false,
+      "opacity": 1,
+      "meta": {},
+      "id": "shape:s09",
+      "type": "modulo-activity",
+      "props": {
+        "activityType": "informieren-mitteilen",
+        "backSideData": {},
+        "notes": "Informationen zur Akteneinsicht mitteilen:\n• Umfang\n• Art und Weise\n• Ort der Einsichtnahme"
+      },
+      "parentId": "page:page",
+      "index": "aE5UxkHG",
+      "typeName": "shape"
+    },
+    "shape:s10": {
+      "x": 550,
+      "y": 1340,
+      "rotation": 0,
+      "isLocked": false,
+      "opacity": 1,
+      "meta": {},
+      "id": "shape:s10",
+      "type": "modulo-activity",
+      "props": {
+        "activityType": "sichten-kenntnisnehmen",
+        "backSideData": {},
+        "notes": "Einsicht gewähren:\n• Einsicht vor Ort\n• Kopien/Ausdrucke erstellen\n• Elektronischen Zugriff ermöglichen"
+      },
+      "parentId": "page:page",
+      "index": "aFIGhCwV",
+      "typeName": "shape"
+    },
+    "shape:end-granted": {
+      "x": 570,
+      "y": 1470,
+      "rotation": 0,
+      "isLocked": false,
+      "opacity": 1,
+      "meta": {},
+      "id": "shape:end-granted",
+      "type": "modulo-control",
+      "props": {
+        "controlType": "ende",
+        "notes": "Akteneinsicht gewährt"
+      },
+      "parentId": "page:page",
+      "index": "aGHi9ZcV",
+      "typeName": "shape"
+    },
+    "shape:note": {
+      "x": 630,
+      "y": 80,
+      "rotation": 0,
+      "isLocked": false,
+      "opacity": 1,
+      "meta": {},
+      "id": "shape:note",
+      "type": "modulo-note",
+      "props": {
+        "text": "Akteneinsicht\nnach §29 VwVfG\n\nVereinfachte Darstellung\ndes Referenzprozesses",
+        "w": 170,
+        "h": 150
+      },
+      "parentId": "page:page",
+      "index": "aHOZjTJV",
+      "typeName": "shape"
+    },
+    "shape:arrow-start-to-s01": {
+      "x": 0,
+      "y": 0,
+      "rotation": 0,
+      "isLocked": false,
+      "opacity": 1,
+      "meta": {},
+      "id": "shape:arrow-start-to-s01",
+      "type": "arrow",
+      "props": {
+        "kind": "arc",
+        "elbowMidPoint": 0.5,
+        "dash": "draw",
+        "size": "m",
+        "fill": "none",
+        "color": "black",
+        "labelColor": "black",
+        "bend": 0,
+        "start": {
+          "x": 0,
+          "y": 0
+        },
+        "end": {
+          "x": 0,
+          "y": 100
+        },
+        "arrowheadStart": "none",
+        "arrowheadEnd": "arrow",
+        "richText": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph"
+            }
+          ]
+        },
+        "labelPosition": 0.5,
+        "font": "draw",
+        "scale": 1
+      },
+      "parentId": "page:page",
+      "index": "aIlzWg0l",
+      "typeName": "shape"
+    },
+    "binding:arrow-start-to-s01-s": {
+      "id": "binding:arrow-start-to-s01-s",
+      "type": "arrow",
+      "fromId": "shape:arrow-start-to-s01",
+      "toId": "shape:start",
+      "props": {
+        "terminal": "start",
+        "normalizedAnchor": {
+          "x": 0.5,
+          "y": 1
+        },
+        "isExact": false,
+        "isPrecise": true,
+        "snap": "none"
+      },
+      "meta": {},
+      "typeName": "binding"
+    },
+    "binding:arrow-start-to-s01-e": {
+      "id": "binding:arrow-start-to-s01-e",
+      "type": "arrow",
+      "fromId": "shape:arrow-start-to-s01",
+      "toId": "shape:s01",
+      "props": {
+        "terminal": "end",
+        "normalizedAnchor": {
+          "x": 0.5,
+          "y": 0
+        },
+        "isExact": false,
+        "isPrecise": true,
+        "snap": "none"
+      },
+      "meta": {},
+      "typeName": "binding"
+    },
+    "shape:arrow-s01-to-s02": {
+      "x": 0,
+      "y": 0,
+      "rotation": 0,
+      "isLocked": false,
+      "opacity": 1,
+      "meta": {},
+      "id": "shape:arrow-s01-to-s02",
+      "type": "arrow",
+      "props": {
+        "kind": "arc",
+        "elbowMidPoint": 0.5,
+        "dash": "draw",
+        "size": "m",
+        "fill": "none",
+        "color": "black",
+        "labelColor": "black",
+        "bend": 0,
+        "start": {
+          "x": 0,
+          "y": 0
+        },
+        "end": {
+          "x": 0,
+          "y": 100
+        },
+        "arrowheadStart": "none",
+        "arrowheadEnd": "arrow",
+        "richText": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph"
+            }
+          ]
+        },
+        "labelPosition": 0.5,
+        "font": "draw",
+        "scale": 1
+      },
+      "parentId": "page:page",
+      "index": "aJ0R42aV",
+      "typeName": "shape"
+    },
+    "binding:arrow-s01-to-s02-s": {
+      "id": "binding:arrow-s01-to-s02-s",
+      "type": "arrow",
+      "fromId": "shape:arrow-s01-to-s02",
+      "toId": "shape:s01",
+      "props": {
+        "terminal": "start",
+        "normalizedAnchor": {
+          "x": 0.5,
+          "y": 1
+        },
+        "isExact": false,
+        "isPrecise": true,
+        "snap": "none"
+      },
+      "meta": {},
+      "typeName": "binding"
+    },
+    "binding:arrow-s01-to-s02-e": {
+      "id": "binding:arrow-s01-to-s02-e",
+      "type": "arrow",
+      "fromId": "shape:arrow-s01-to-s02",
+      "toId": "shape:s02",
+      "props": {
+        "terminal": "end",
+        "normalizedAnchor": {
+          "x": 0.5,
+          "y": 0
+        },
+        "isExact": false,
+        "isPrecise": true,
+        "snap": "none"
+      },
+      "meta": {},
+      "typeName": "binding"
+    },
+    "shape:arrow-s02-to-s03": {
+      "x": 0,
+      "y": 0,
+      "rotation": 0,
+      "isLocked": false,
+      "opacity": 1,
+      "meta": {},
+      "id": "shape:arrow-s02-to-s03",
+      "type": "arrow",
+      "props": {
+        "kind": "arc",
+        "elbowMidPoint": 0.5,
+        "dash": "draw",
+        "size": "m",
+        "fill": "none",
+        "color": "black",
+        "labelColor": "black",
+        "bend": 0,
+        "start": {
+          "x": 0,
+          "y": 0
+        },
+        "end": {
+          "x": 0,
+          "y": 100
+        },
+        "arrowheadStart": "none",
+        "arrowheadEnd": "arrow",
+        "richText": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph"
+            }
+          ]
+        },
+        "labelPosition": 0.5,
+        "font": "draw",
+        "scale": 1
+      },
+      "parentId": "page:page",
+      "index": "aKinF46V",
+      "typeName": "shape"
+    },
+    "binding:arrow-s02-to-s03-s": {
+      "id": "binding:arrow-s02-to-s03-s",
+      "type": "arrow",
+      "fromId": "shape:arrow-s02-to-s03",
+      "toId": "shape:s02",
+      "props": {
+        "terminal": "start",
+        "normalizedAnchor": {
+          "x": 0.5,
+          "y": 1
+        },
+        "isExact": false,
+        "isPrecise": true,
+        "snap": "none"
+      },
+      "meta": {},
+      "typeName": "binding"
+    },
+    "binding:arrow-s02-to-s03-e": {
+      "id": "binding:arrow-s02-to-s03-e",
+      "type": "arrow",
+      "fromId": "shape:arrow-s02-to-s03",
+      "toId": "shape:s03",
+      "props": {
+        "terminal": "end",
+        "normalizedAnchor": {
+          "x": 0.5,
+          "y": 0
+        },
+        "isExact": false,
+        "isPrecise": true,
+        "snap": "none"
+      },
+      "meta": {},
+      "typeName": "binding"
+    },
+    "shape:arrow-s03-to-g01": {
+      "x": 0,
+      "y": 0,
+      "rotation": 0,
+      "isLocked": false,
+      "opacity": 1,
+      "meta": {},
+      "id": "shape:arrow-s03-to-g01",
+      "type": "arrow",
+      "props": {
+        "kind": "arc",
+        "elbowMidPoint": 0.5,
+        "dash": "draw",
+        "size": "m",
+        "fill": "none",
+        "color": "black",
+        "labelColor": "black",
+        "bend": 0,
+        "start": {
+          "x": 0,
+          "y": 0
+        },
+        "end": {
+          "x": 0,
+          "y": 100
+        },
+        "arrowheadStart": "none",
+        "arrowheadEnd": "arrow",
+        "richText": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph"
+            }
+          ]
+        },
+        "labelPosition": 0.5,
+        "font": "draw",
+        "scale": 1
+      },
+      "parentId": "page:page",
+      "index": "aLumky3V",
+      "typeName": "shape"
+    },
+    "binding:arrow-s03-to-g01-s": {
+      "id": "binding:arrow-s03-to-g01-s",
+      "type": "arrow",
+      "fromId": "shape:arrow-s03-to-g01",
+      "toId": "shape:s03",
+      "props": {
+        "terminal": "start",
+        "normalizedAnchor": {
+          "x": 0.5,
+          "y": 1
+        },
+        "isExact": false,
+        "isPrecise": true,
+        "snap": "none"
+      },
+      "meta": {},
+      "typeName": "binding"
+    },
+    "binding:arrow-s03-to-g01-e": {
+      "id": "binding:arrow-s03-to-g01-e",
+      "type": "arrow",
+      "fromId": "shape:arrow-s03-to-g01",
+      "toId": "shape:g01",
+      "props": {
+        "terminal": "end",
+        "normalizedAnchor": {
+          "x": 0.5,
+          "y": 0
+        },
+        "isExact": false,
+        "isPrecise": true,
+        "snap": "none"
+      },
+      "meta": {},
+      "typeName": "binding"
+    },
+    "shape:arrow-g01-to-s04": {
+      "x": 0,
+      "y": 0,
+      "rotation": 0,
+      "isLocked": false,
+      "opacity": 1,
+      "meta": {},
+      "id": "shape:arrow-g01-to-s04",
+      "type": "arrow",
+      "props": {
+        "kind": "arc",
+        "elbowMidPoint": 0.5,
+        "dash": "draw",
+        "size": "m",
+        "fill": "none",
+        "color": "black",
+        "labelColor": "black",
+        "bend": 0,
+        "start": {
+          "x": 0,
+          "y": 0
+        },
+        "end": {
+          "x": 0,
+          "y": 100
+        },
+        "arrowheadStart": "none",
+        "arrowheadEnd": "arrow",
+        "richText": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "ja"
+                }
+              ]
+            }
+          ]
+        },
+        "labelPosition": 0.5,
+        "font": "draw",
+        "scale": 1
+      },
+      "parentId": "page:page",
+      "index": "aMDhJaCV",
+      "typeName": "shape"
+    },
+    "binding:arrow-g01-to-s04-s": {
+      "id": "binding:arrow-g01-to-s04-s",
+      "type": "arrow",
+      "fromId": "shape:arrow-g01-to-s04",
+      "toId": "shape:g01",
+      "props": {
+        "terminal": "start",
+        "normalizedAnchor": {
+          "x": 0.5,
+          "y": 1
+        },
+        "isExact": false,
+        "isPrecise": true,
+        "snap": "none"
+      },
+      "meta": {},
+      "typeName": "binding"
+    },
+    "binding:arrow-g01-to-s04-e": {
+      "id": "binding:arrow-g01-to-s04-e",
+      "type": "arrow",
+      "fromId": "shape:arrow-g01-to-s04",
+      "toId": "shape:s04",
+      "props": {
+        "terminal": "end",
+        "normalizedAnchor": {
+          "x": 0.5,
+          "y": 0
+        },
+        "isExact": false,
+        "isPrecise": true,
+        "snap": "none"
+      },
+      "meta": {},
+      "typeName": "binding"
+    },
+    "shape:arrow-s04-to-s05": {
+      "x": 0,
+      "y": 0,
+      "rotation": 0,
+      "isLocked": false,
+      "opacity": 1,
+      "meta": {},
+      "id": "shape:arrow-s04-to-s05",
+      "type": "arrow",
+      "props": {
+        "kind": "arc",
+        "elbowMidPoint": 0.5,
+        "dash": "draw",
+        "size": "m",
+        "fill": "none",
+        "color": "black",
+        "labelColor": "black",
+        "bend": 0,
+        "start": {
+          "x": 0,
+          "y": 0
+        },
+        "end": {
+          "x": 0,
+          "y": 100
+        },
+        "arrowheadStart": "none",
+        "arrowheadEnd": "arrow",
+        "richText": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph"
+            }
+          ]
+        },
+        "labelPosition": 0.5,
+        "font": "draw",
+        "scale": 1
+      },
+      "parentId": "page:page",
+      "index": "aN4AxRzl",
+      "typeName": "shape"
+    },
+    "binding:arrow-s04-to-s05-s": {
+      "id": "binding:arrow-s04-to-s05-s",
+      "type": "arrow",
+      "fromId": "shape:arrow-s04-to-s05",
+      "toId": "shape:s04",
+      "props": {
+        "terminal": "start",
+        "normalizedAnchor": {
+          "x": 0.5,
+          "y": 1
+        },
+        "isExact": false,
+        "isPrecise": true,
+        "snap": "none"
+      },
+      "meta": {},
+      "typeName": "binding"
+    },
+    "binding:arrow-s04-to-s05-e": {
+      "id": "binding:arrow-s04-to-s05-e",
+      "type": "arrow",
+      "fromId": "shape:arrow-s04-to-s05",
+      "toId": "shape:s05",
+      "props": {
+        "terminal": "end",
+        "normalizedAnchor": {
+          "x": 0.5,
+          "y": 0
+        },
+        "isExact": false,
+        "isPrecise": true,
+        "snap": "none"
+      },
+      "meta": {},
+      "typeName": "binding"
+    },
+    "shape:arrow-s05-to-s06": {
+      "x": 0,
+      "y": 0,
+      "rotation": 0,
+      "isLocked": false,
+      "opacity": 1,
+      "meta": {},
+      "id": "shape:arrow-s05-to-s06",
+      "type": "arrow",
+      "props": {
+        "kind": "arc",
+        "elbowMidPoint": 0.5,
+        "dash": "draw",
+        "size": "m",
+        "fill": "none",
+        "color": "black",
+        "labelColor": "black",
+        "bend": 0,
+        "start": {
+          "x": 0,
+          "y": 0
+        },
+        "end": {
+          "x": 0,
+          "y": 100
+        },
+        "arrowheadStart": "none",
+        "arrowheadEnd": "arrow",
+        "richText": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph"
+            }
+          ]
+        },
+        "labelPosition": 0.5,
+        "font": "draw",
+        "scale": 1
+      },
+      "parentId": "page:page",
+      "index": "aOu1JB7V",
+      "typeName": "shape"
+    },
+    "binding:arrow-s05-to-s06-s": {
+      "id": "binding:arrow-s05-to-s06-s",
+      "type": "arrow",
+      "fromId": "shape:arrow-s05-to-s06",
+      "toId": "shape:s05",
+      "props": {
+        "terminal": "start",
+        "normalizedAnchor": {
+          "x": 0.5,
+          "y": 1
+        },
+        "isExact": false,
+        "isPrecise": true,
+        "snap": "none"
+      },
+      "meta": {},
+      "typeName": "binding"
+    },
+    "binding:arrow-s05-to-s06-e": {
+      "id": "binding:arrow-s05-to-s06-e",
+      "type": "arrow",
+      "fromId": "shape:arrow-s05-to-s06",
+      "toId": "shape:s06",
+      "props": {
+        "terminal": "end",
+        "normalizedAnchor": {
+          "x": 0.5,
+          "y": 0
+        },
+        "isExact": false,
+        "isPrecise": true,
+        "snap": "none"
+      },
+      "meta": {},
+      "typeName": "binding"
+    },
+    "shape:arrow-s06-to-g02": {
+      "x": 0,
+      "y": 0,
+      "rotation": 0,
+      "isLocked": false,
+      "opacity": 1,
+      "meta": {},
+      "id": "shape:arrow-s06-to-g02",
+      "type": "arrow",
+      "props": {
+        "kind": "arc",
+        "elbowMidPoint": 0.5,
+        "dash": "draw",
+        "size": "m",
+        "fill": "none",
+        "color": "black",
+        "labelColor": "black",
+        "bend": 0,
+        "start": {
+          "x": 0,
+          "y": 0
+        },
+        "end": {
+          "x": 0,
+          "y": 100
+        },
+        "arrowheadStart": "none",
+        "arrowheadEnd": "arrow",
+        "richText": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph"
+            }
+          ]
+        },
+        "labelPosition": 0.5,
+        "font": "draw",
+        "scale": 1
+      },
+      "parentId": "page:page",
+      "index": "aPjYlq4V",
+      "typeName": "shape"
+    },
+    "binding:arrow-s06-to-g02-s": {
+      "id": "binding:arrow-s06-to-g02-s",
+      "type": "arrow",
+      "fromId": "shape:arrow-s06-to-g02",
+      "toId": "shape:s06",
+      "props": {
+        "terminal": "start",
+        "normalizedAnchor": {
+          "x": 0.5,
+          "y": 1
+        },
+        "isExact": false,
+        "isPrecise": true,
+        "snap": "none"
+      },
+      "meta": {},
+      "typeName": "binding"
+    },
+    "binding:arrow-s06-to-g02-e": {
+      "id": "binding:arrow-s06-to-g02-e",
+      "type": "arrow",
+      "fromId": "shape:arrow-s06-to-g02",
+      "toId": "shape:g02",
+      "props": {
+        "terminal": "end",
+        "normalizedAnchor": {
+          "x": 0.5,
+          "y": 0
+        },
+        "isExact": false,
+        "isPrecise": true,
+        "snap": "none"
+      },
+      "meta": {},
+      "typeName": "binding"
+    },
+    "shape:arrow-g02-to-s07": {
+      "x": 0,
+      "y": 0,
+      "rotation": 0,
+      "isLocked": false,
+      "opacity": 1,
+      "meta": {},
+      "id": "shape:arrow-g02-to-s07",
+      "type": "arrow",
+      "props": {
+        "kind": "arc",
+        "elbowMidPoint": 0.5,
+        "dash": "draw",
+        "size": "m",
+        "fill": "none",
+        "color": "black",
+        "labelColor": "black",
+        "bend": 40,
+        "start": {
+          "x": 0,
+          "y": 0
+        },
+        "end": {
+          "x": 0,
+          "y": 100
+        },
+        "arrowheadStart": "none",
+        "arrowheadEnd": "arrow",
+        "richText": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "nein"
+                }
+              ]
+            }
+          ]
+        },
+        "labelPosition": 0.5,
+        "font": "draw",
+        "scale": 1
+      },
+      "parentId": "page:page",
+      "index": "aQzrhQCl",
+      "typeName": "shape"
+    },
+    "binding:arrow-g02-to-s07-s": {
+      "id": "binding:arrow-g02-to-s07-s",
+      "type": "arrow",
+      "fromId": "shape:arrow-g02-to-s07",
+      "toId": "shape:g02",
+      "props": {
+        "terminal": "start",
+        "normalizedAnchor": {
+          "x": 0.5,
+          "y": 1
+        },
+        "isExact": false,
+        "isPrecise": true,
+        "snap": "none"
+      },
+      "meta": {},
+      "typeName": "binding"
+    },
+    "binding:arrow-g02-to-s07-e": {
+      "id": "binding:arrow-g02-to-s07-e",
+      "type": "arrow",
+      "fromId": "shape:arrow-g02-to-s07",
+      "toId": "shape:s07",
+      "props": {
+        "terminal": "end",
+        "normalizedAnchor": {
+          "x": 0.5,
+          "y": 0
+        },
+        "isExact": false,
+        "isPrecise": true,
+        "snap": "none"
+      },
+      "meta": {},
+      "typeName": "binding"
+    },
+    "shape:arrow-g02-to-s09": {
+      "x": 0,
+      "y": 0,
+      "rotation": 0,
+      "isLocked": false,
+      "opacity": 1,
+      "meta": {},
+      "id": "shape:arrow-g02-to-s09",
+      "type": "arrow",
+      "props": {
+        "kind": "arc",
+        "elbowMidPoint": 0.5,
+        "dash": "draw",
+        "size": "m",
+        "fill": "none",
+        "color": "black",
+        "labelColor": "black",
+        "bend": -40,
+        "start": {
+          "x": 0,
+          "y": 0
+        },
+        "end": {
+          "x": 0,
+          "y": 100
+        },
+        "arrowheadStart": "none",
+        "arrowheadEnd": "arrow",
+        "richText": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "ja"
+                }
+              ]
+            }
+          ]
+        },
+        "labelPosition": 0.5,
+        "font": "draw",
+        "scale": 1
+      },
+      "parentId": "page:page",
+      "index": "aRh3aEmV",
+      "typeName": "shape"
+    },
+    "binding:arrow-g02-to-s09-s": {
+      "id": "binding:arrow-g02-to-s09-s",
+      "type": "arrow",
+      "fromId": "shape:arrow-g02-to-s09",
+      "toId": "shape:g02",
+      "props": {
+        "terminal": "start",
+        "normalizedAnchor": {
+          "x": 0.5,
+          "y": 1
+        },
+        "isExact": false,
+        "isPrecise": true,
+        "snap": "none"
+      },
+      "meta": {},
+      "typeName": "binding"
+    },
+    "binding:arrow-g02-to-s09-e": {
+      "id": "binding:arrow-g02-to-s09-e",
+      "type": "arrow",
+      "fromId": "shape:arrow-g02-to-s09",
+      "toId": "shape:s09",
+      "props": {
+        "terminal": "end",
+        "normalizedAnchor": {
+          "x": 0.5,
+          "y": 0
+        },
+        "isExact": false,
+        "isPrecise": true,
+        "snap": "none"
+      },
+      "meta": {},
+      "typeName": "binding"
+    },
+    "shape:arrow-s07-to-s08": {
+      "x": 0,
+      "y": 0,
+      "rotation": 0,
+      "isLocked": false,
+      "opacity": 1,
+      "meta": {},
+      "id": "shape:arrow-s07-to-s08",
+      "type": "arrow",
+      "props": {
+        "kind": "arc",
+        "elbowMidPoint": 0.5,
+        "dash": "draw",
+        "size": "m",
+        "fill": "none",
+        "color": "black",
+        "labelColor": "black",
+        "bend": 0,
+        "start": {
+          "x": 0,
+          "y": 0
+        },
+        "end": {
+          "x": 0,
+          "y": 100
+        },
+        "arrowheadStart": "none",
+        "arrowheadEnd": "arrow",
+        "richText": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph"
+            }
+          ]
+        },
+        "labelPosition": 0.5,
+        "font": "draw",
+        "scale": 1
+      },
+      "parentId": "page:page",
+      "index": "aS7ASWOV",
+      "typeName": "shape"
+    },
+    "binding:arrow-s07-to-s08-s": {
+      "id": "binding:arrow-s07-to-s08-s",
+      "type": "arrow",
+      "fromId": "shape:arrow-s07-to-s08",
+      "toId": "shape:s07",
+      "props": {
+        "terminal": "start",
+        "normalizedAnchor": {
+          "x": 0.5,
+          "y": 1
+        },
+        "isExact": false,
+        "isPrecise": true,
+        "snap": "none"
+      },
+      "meta": {},
+      "typeName": "binding"
+    },
+    "binding:arrow-s07-to-s08-e": {
+      "id": "binding:arrow-s07-to-s08-e",
+      "type": "arrow",
+      "fromId": "shape:arrow-s07-to-s08",
+      "toId": "shape:s08",
+      "props": {
+        "terminal": "end",
+        "normalizedAnchor": {
+          "x": 0.5,
+          "y": 0
+        },
+        "isExact": false,
+        "isPrecise": true,
+        "snap": "none"
+      },
+      "meta": {},
+      "typeName": "binding"
+    },
+    "shape:arrow-s08-to-end-rejected": {
+      "x": 0,
+      "y": 0,
+      "rotation": 0,
+      "isLocked": false,
+      "opacity": 1,
+      "meta": {},
+      "id": "shape:arrow-s08-to-end-rejected",
+      "type": "arrow",
+      "props": {
+        "kind": "arc",
+        "elbowMidPoint": 0.5,
+        "dash": "draw",
+        "size": "m",
+        "fill": "none",
+        "color": "black",
+        "labelColor": "black",
+        "bend": 0,
+        "start": {
+          "x": 0,
+          "y": 0
+        },
+        "end": {
+          "x": 0,
+          "y": 100
+        },
+        "arrowheadStart": "none",
+        "arrowheadEnd": "arrow",
+        "richText": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph"
+            }
+          ]
+        },
+        "labelPosition": 0.5,
+        "font": "draw",
+        "scale": 1
+      },
+      "parentId": "page:page",
+      "index": "aT1JmuPV",
+      "typeName": "shape"
+    },
+    "binding:arrow-s08-to-end-rejected-s": {
+      "id": "binding:arrow-s08-to-end-rejected-s",
+      "type": "arrow",
+      "fromId": "shape:arrow-s08-to-end-rejected",
+      "toId": "shape:s08",
+      "props": {
+        "terminal": "start",
+        "normalizedAnchor": {
+          "x": 0.5,
+          "y": 1
+        },
+        "isExact": false,
+        "isPrecise": true,
+        "snap": "none"
+      },
+      "meta": {},
+      "typeName": "binding"
+    },
+    "binding:arrow-s08-to-end-rejected-e": {
+      "id": "binding:arrow-s08-to-end-rejected-e",
+      "type": "arrow",
+      "fromId": "shape:arrow-s08-to-end-rejected",
+      "toId": "shape:end-rejected",
+      "props": {
+        "terminal": "end",
+        "normalizedAnchor": {
+          "x": 0.5,
+          "y": 0
+        },
+        "isExact": false,
+        "isPrecise": true,
+        "snap": "none"
+      },
+      "meta": {},
+      "typeName": "binding"
+    },
+    "shape:arrow-s09-to-s10": {
+      "x": 0,
+      "y": 0,
+      "rotation": 0,
+      "isLocked": false,
+      "opacity": 1,
+      "meta": {},
+      "id": "shape:arrow-s09-to-s10",
+      "type": "arrow",
+      "props": {
+        "kind": "arc",
+        "elbowMidPoint": 0.5,
+        "dash": "draw",
+        "size": "m",
+        "fill": "none",
+        "color": "black",
+        "labelColor": "black",
+        "bend": 0,
+        "start": {
+          "x": 0,
+          "y": 0
+        },
+        "end": {
+          "x": 0,
+          "y": 100
+        },
+        "arrowheadStart": "none",
+        "arrowheadEnd": "arrow",
+        "richText": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph"
+            }
+          ]
+        },
+        "labelPosition": 0.5,
+        "font": "draw",
+        "scale": 1
+      },
+      "parentId": "page:page",
+      "index": "aU1jB7QV",
+      "typeName": "shape"
+    },
+    "binding:arrow-s09-to-s10-s": {
+      "id": "binding:arrow-s09-to-s10-s",
+      "type": "arrow",
+      "fromId": "shape:arrow-s09-to-s10",
+      "toId": "shape:s09",
+      "props": {
+        "terminal": "start",
+        "normalizedAnchor": {
+          "x": 0.5,
+          "y": 1
+        },
+        "isExact": false,
+        "isPrecise": true,
+        "snap": "none"
+      },
+      "meta": {},
+      "typeName": "binding"
+    },
+    "binding:arrow-s09-to-s10-e": {
+      "id": "binding:arrow-s09-to-s10-e",
+      "type": "arrow",
+      "fromId": "shape:arrow-s09-to-s10",
+      "toId": "shape:s10",
+      "props": {
+        "terminal": "end",
+        "normalizedAnchor": {
+          "x": 0.5,
+          "y": 0
+        },
+        "isExact": false,
+        "isPrecise": true,
+        "snap": "none"
+      },
+      "meta": {},
+      "typeName": "binding"
+    },
+    "shape:arrow-s10-to-end-granted": {
+      "x": 0,
+      "y": 0,
+      "rotation": 0,
+      "isLocked": false,
+      "opacity": 1,
+      "meta": {},
+      "id": "shape:arrow-s10-to-end-granted",
+      "type": "arrow",
+      "props": {
+        "kind": "arc",
+        "elbowMidPoint": 0.5,
+        "dash": "draw",
+        "size": "m",
+        "fill": "none",
+        "color": "black",
+        "labelColor": "black",
+        "bend": 0,
+        "start": {
+          "x": 0,
+          "y": 0
+        },
+        "end": {
+          "x": 0,
+          "y": 100
+        },
+        "arrowheadStart": "none",
+        "arrowheadEnd": "arrow",
+        "richText": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph"
+            }
+          ]
+        },
+        "labelPosition": 0.5,
+        "font": "draw",
+        "scale": 1
+      },
+      "parentId": "page:page",
+      "index": "aVwyS4WV",
+      "typeName": "shape"
+    },
+    "binding:arrow-s10-to-end-granted-s": {
+      "id": "binding:arrow-s10-to-end-granted-s",
+      "type": "arrow",
+      "fromId": "shape:arrow-s10-to-end-granted",
+      "toId": "shape:s10",
+      "props": {
+        "terminal": "start",
+        "normalizedAnchor": {
+          "x": 0.5,
+          "y": 1
+        },
+        "isExact": false,
+        "isPrecise": true,
+        "snap": "none"
+      },
+      "meta": {},
+      "typeName": "binding"
+    },
+    "binding:arrow-s10-to-end-granted-e": {
+      "id": "binding:arrow-s10-to-end-granted-e",
+      "type": "arrow",
+      "fromId": "shape:arrow-s10-to-end-granted",
+      "toId": "shape:end-granted",
+      "props": {
+        "terminal": "end",
+        "normalizedAnchor": {
+          "x": 0.5,
+          "y": 0
+        },
+        "isExact": false,
+        "isPrecise": true,
+        "snap": "none"
+      },
+      "meta": {},
+      "typeName": "binding"
+    }
+  },
+  "schema": {
+    "schemaVersion": 2,
+    "sequences": {
+      "com.tldraw.store": 5,
+      "com.tldraw.asset": 1,
+      "com.tldraw.camera": 1,
+      "com.tldraw.document": 2,
+      "com.tldraw.instance": 25,
+      "com.tldraw.instance_page_state": 5,
+      "com.tldraw.page": 1,
+      "com.tldraw.instance_presence": 6,
+      "com.tldraw.pointer": 1,
+      "com.tldraw.shape": 4,
+      "com.tldraw.asset.bookmark": 2,
+      "com.tldraw.asset.image": 5,
+      "com.tldraw.asset.video": 5,
+      "com.tldraw.shape.group": 0,
+      "com.tldraw.shape.text": 3,
+      "com.tldraw.shape.bookmark": 2,
+      "com.tldraw.shape.draw": 2,
+      "com.tldraw.shape.geo": 10,
+      "com.tldraw.shape.note": 9,
+      "com.tldraw.shape.line": 5,
+      "com.tldraw.shape.frame": 1,
+      "com.tldraw.shape.arrow": 7,
+      "com.tldraw.shape.highlight": 1,
+      "com.tldraw.shape.embed": 4,
+      "com.tldraw.shape.image": 5,
+      "com.tldraw.shape.video": 4,
+      "com.tldraw.shape.modulo-activity": 0,
+      "com.tldraw.shape.modulo-control": 0,
+      "com.tldraw.shape.modulo-subprocess": 0,
+      "com.tldraw.shape.modulo-swim-lane": 0,
+      "com.tldraw.shape.modulo-note": 0,
+      "com.tldraw.binding.arrow": 1
+    }
+  }
+}

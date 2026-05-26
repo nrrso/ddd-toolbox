@@ -52,3 +52,9 @@ apps/ddd-toolbox/pnpm-lock.yaml
 
 # mise
 .mise/
+
+# misc
+.impeccable/
+.playwright-mcp/
+modulo/
+openspec/

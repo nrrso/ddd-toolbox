@@ -1,0 +1,8 @@
+export const ACTIVITY_CARD_WIDTH = 140
+export const ACTIVITY_CARD_HEIGHT = 100
+
+export const SUBPROCESS_CARD_WIDTH = 140
+export const SUBPROCESS_CARD_HEIGHT = 100
+
+export const CONTROL_CARD_WIDTH = 100
+export const CONTROL_CARD_HEIGHT = 80

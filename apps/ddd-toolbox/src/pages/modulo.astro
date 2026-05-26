@@ -1,0 +1,20 @@
+---
+import { Modulo as ModuloComponent } from '@ddd-toolbox/modulo'
+import Layout from '../Layout.astro'
+import LoadingScreen from '../components/LoadingScreen.astro'
+import StructuredData from '../components/structured-data.astro'
+import { AstroSeo } from '@astrolib/seo'
+
+const pageDescription =
+  'Modulo enables collaborative process modeling for public administration using predefined card building blocks — no modeling expertise required'
+const licenseKey = import.meta.env.TLDRAW_LICENSE_KEY
+---
+
+<AstroSeo title="Modulo | DDD Toolbox" description={pageDescription} />
+
+<Layout>
+  <StructuredData type="software" title="Modulo Tool" description={pageDescription} />
+  <ModuloComponent client:only="react" licenseKey={licenseKey}>
+    <LoadingScreen slot="fallback" toolName="Modulo" />
+  </ModuloComponent>
+</Layout>

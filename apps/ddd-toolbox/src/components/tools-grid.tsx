@@ -1,8 +1,9 @@
 import { ToolCard } from './tool-card'
-import { ArrowUpDown, BarChart3, FileText, MessageSquare, Network, Zap } from 'lucide-react'
+import { ArrowUpDown, BarChart3, Blocks, FileText, MessageSquare, Network, Zap } from 'lucide-react'
 import { DOMAIN_STORYTELLING_EXAMPLE_URL } from '@ddd-toolbox/domain-storytelling-constants'
 import { EVENT_STORMING_EXAMPLE_URL } from '@ddd-toolbox/event-storming-constants'
 import { BOUNDED_CONTEXT_CANVAS_EXAMPLE_URL } from '@ddd-toolbox/bounded-context-canvas-constants'
+import { MODULO_EXAMPLE_URL } from '@ddd-toolbox/modulo-constants'
 
 const tools = [
   {
@@ -34,6 +35,16 @@ const tools = [
     href: '/bounded-context-canvas',
     exampleHref: BOUNDED_CONTEXT_CANVAS_EXAMPLE_URL,
     icon: <FileText className="h-6 w-6" />,
+  },
+  {
+    id: 'modulo',
+    title: 'Modulo',
+    description:
+      'Collaborative process modeling for public administration. Model workflows using predefined card building blocks based on KIM/FIM standards — no modeling expertise required.',
+    status: 'new-available' as const,
+    href: '/modulo',
+    exampleHref: MODULO_EXAMPLE_URL,
+    icon: <Blocks className="h-6 w-6" />,
   },
   {
     id: 'context-mapping',
