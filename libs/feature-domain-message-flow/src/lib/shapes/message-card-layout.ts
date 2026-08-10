@@ -20,11 +20,14 @@ export interface MessageCardLayout {
  * Computes the message card box in arrow shape space, centered on the native label anchor
  * so the built-in rich text label (the message name) paints exactly over the card's header row.
  * Pass `baseGeometry` when calling from within getGeometry to avoid infinite recursion.
+ * Pass `forceExpanded` to lay the card out with its payload visible regardless of the
+ * collapsed toggle (used by exports, which have no way to expand the card).
  */
 export function getMessageCardLayout(
   editor: Editor,
   shape: TLArrowShape,
   baseGeometry?: Group2d,
+  forceExpanded = false,
 ): MessageCardLayout | null {
   const geometry = baseGeometry ?? (editor.getShapeGeometry(shape) as Group2d)
   const labelGeometry = geometry.children.find((child) => child.isLabel)
@@ -48,7 +51,7 @@ export function getMessageCardLayout(
   }
 
   const { payload, collapsed } = getMessageMeta(shape)
-  const isExpanded = !collapsed && payload.length > 0
+  const isExpanded = (forceExpanded || !collapsed) && payload.length > 0
 
   const labelWidth = labelGeometry?.bounds.width ?? 0
   const labelHeight = labelGeometry?.bounds.height ?? 0

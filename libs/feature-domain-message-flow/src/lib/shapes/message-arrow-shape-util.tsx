@@ -1,6 +1,8 @@
-import { ArrowShapeUtil as DefaultArrowShapeUtil, Group2d, Rectangle2d, TLArrowShape } from 'tldraw'
+import { Children, cloneElement, isValidElement, ReactElement } from 'react'
+import { ArrowShapeUtil as DefaultArrowShapeUtil, Group2d, Rectangle2d, SvgExportContext, TLArrowShape } from 'tldraw'
 import { getMessageCardLayout } from './message-card-layout'
 import { MessageCard } from './message-card'
+import { MessageCardSvg } from './message-card-svg'
 import { assignInitialOrder } from './message-numbering'
 
 export class MessageArrowShapeUtil extends DefaultArrowShapeUtil {
@@ -36,6 +38,23 @@ export class MessageArrowShapeUtil extends DefaultArrowShapeUtil {
         {super.component(shape)}
         {!isEditing && <MessageCard editor={this.editor} shape={shape} />}
       </>
+    )
+  }
+
+  override toSvg(shape: TLArrowShape, ctx: SvgExportContext) {
+    // The base export emits [arrow line, name label] inside a scale group.
+    // The card slots in between so it paints over the line but under the name,
+    // exactly like the HTML overlay does on the canvas.
+    const base = super.toSvg(shape, ctx)
+    if (!isValidElement(base)) return base
+
+    const [line, ...rest] = Children.toArray((base.props as { children?: React.ReactNode }).children)
+    return cloneElement(
+      base as ReactElement<{ children?: React.ReactNode }>,
+      {},
+      line,
+      <MessageCardSvg editor={this.editor} shape={shape} isDarkMode={ctx.isDarkMode} />,
+      ...rest,
     )
   }
 
