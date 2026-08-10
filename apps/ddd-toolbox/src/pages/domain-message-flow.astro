@@ -1,0 +1,20 @@
+---
+import { DomainMessageFlow as DomainMessageFlowComponent } from '@ddd-toolbox/domain-message-flow'
+import Layout from '../Layout.astro'
+import LoadingScreen from '../components/LoadingScreen.astro'
+import StructuredData from '../components/structured-data.astro'
+import { AstroSeo } from '@astrolib/seo'
+
+const pageDescription =
+  'Design the flow of messages between actors, bounded contexts, and systems for a single scenario — with numbered commands, events, and queries including their significant data'
+const licenseKey = import.meta.env.TLDRAW_LICENSE_KEY
+---
+
+<AstroSeo title="Domain Message Flow | DDD Toolbox" description={pageDescription} />
+
+<Layout>
+  <StructuredData type="software" title="Domain Message Flow Tool" description={pageDescription} />
+  <DomainMessageFlowComponent client:only="react" licenseKey={licenseKey}>
+    <LoadingScreen slot="fallback" toolName="Domain Message Flow" />
+  </DomainMessageFlowComponent>
+</Layout>

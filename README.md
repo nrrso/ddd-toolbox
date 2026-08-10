@@ -14,6 +14,8 @@
         <a href="https://dddtoolbox.com/event-storming">Try Event Storming →</a>
         <br>
         <a href="https://dddtoolbox.com/bounded-context-canvas">Try Bounded Context Canvas →</a>
+        <br>
+        <a href="https://dddtoolbox.com/domain-message-flow">Try Domain Message Flow →</a>
     </p>
 </div>
 
@@ -33,13 +35,13 @@ DDD Toolbox is a modern web application that provides strategic design tools for
 - **[Bounded Context Canvas](https://dddtoolbox.com/bounded-context-canvas)** - Document and design your bounded contexts using a structured canvas approach. Capture business model, ubiquitous language, and integration patterns.
   ![Demo](https://i.imgur.com/oSk4SjL.png)
 
+- **[Domain Message Flow](https://dddtoolbox.com/domain-message-flow)** - Model the flow of messages and events between different parts of your system. Visualize how information moves across bounded contexts.
+
 ### 📋 Planned
 
 - **Context Mapping** - Define and visualize relationships between bounded contexts. Understand integration patterns and team interactions across different parts of your domain.
 
 - **Aggregate Design Canvas** - Design and document your aggregates using a structured canvas approach. Define aggregate boundaries, invariants, and behavioral patterns.
-
-- **Domain Message Flow** - Model the flow of messages and events between different parts of your system. Visualize how information moves across bounded contexts.
 
 ## Why this project?
 

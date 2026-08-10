@@ -4,6 +4,7 @@ import { DOMAIN_STORYTELLING_EXAMPLE_URL } from '@ddd-toolbox/domain-storytellin
 import { EVENT_STORMING_EXAMPLE_URL } from '@ddd-toolbox/event-storming-constants'
 import { BOUNDED_CONTEXT_CANVAS_EXAMPLE_URL } from '@ddd-toolbox/bounded-context-canvas-constants'
 import { MODULO_EXAMPLE_URL } from '@ddd-toolbox/modulo-constants'
+import { DOMAIN_MESSAGE_FLOW_EXAMPLE_URL } from '@ddd-toolbox/domain-message-flow-constants'
 
 const tools = [
   {
@@ -67,7 +68,9 @@ const tools = [
     title: 'Domain Message Flow',
     description:
       'Model the flow of messages and events between different parts of your system. Visualize how information moves across bounded contexts.',
-    status: 'coming-later' as const,
+    status: 'new-available' as const,
+    href: '/domain-message-flow',
+    exampleHref: DOMAIN_MESSAGE_FLOW_EXAMPLE_URL,
     icon: <ArrowUpDown className="h-6 w-6" />,
   },
 ]

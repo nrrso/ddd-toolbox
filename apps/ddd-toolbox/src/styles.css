@@ -1,5 +1,6 @@
 @import '../../../libs/ui/src/lib/ui/index.css';
 @import '../../../libs/ui/src/lib/ui/globals.css';
+@import '../../../libs/feature-domain-message-flow/src/lib/index.css';
 @import '../../../libs/feature-domain-storytelling/src/lib/index.css';
 @import '../../../libs/feature-event-storming/src/lib/index.css';
 @import '../../../libs/feature-bounded-context-canvas/src/lib/index.css';
