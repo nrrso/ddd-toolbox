@@ -39,14 +39,11 @@ export function DomainMessageFlow({ licenseKey }: { licenseKey?: string }) {
     <div style={{ position: 'fixed', inset: 0 }}>
       <Tldraw
         licenseKey={licenseKey}
-        shapeUtils={[ActorShapeUtil, BoundedContextShapeUtil, SystemShapeUtil]}
+        shapeUtils={[ActorShapeUtil, BoundedContextShapeUtil, SystemShapeUtil, MessageArrowShapeUtil]}
         tools={[ActorToolUtil, BoundedContextToolUtil, SystemToolUtil, ClickedArrowToolUtil]}
         components={components}
         onMount={(editor) => {
           setDefaultUserPreferencesWhenNotExisting()
-
-          // @ts-expect-error it's the only way to override the arrow shape util at the moment
-          editor.shapeUtils.arrow = new MessageArrowShapeUtil(editor)
 
           registerSideEffects(editor)
 

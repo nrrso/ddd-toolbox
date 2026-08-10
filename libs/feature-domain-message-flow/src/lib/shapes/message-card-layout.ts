@@ -12,6 +12,7 @@ export interface MessageCardLayout {
   y: number
   width: number
   height: number
+  headerHeight: number
   isExpanded: boolean
 }
 
@@ -50,16 +51,18 @@ export function getMessageCardLayout(
   const isExpanded = !collapsed && payload.length > 0
 
   const labelWidth = labelGeometry?.bounds.width ?? 0
+  const labelHeight = labelGeometry?.bounds.height ?? 0
   const width = Math.max(MESSAGE_CARD_MIN_WIDTH, labelWidth + 72)
+  const headerHeight = Math.max(MESSAGE_CARD_HEADER_HEIGHT, labelHeight + 8)
   const height =
-    MESSAGE_CARD_HEADER_HEIGHT +
-    (isExpanded ? payload.length * MESSAGE_CARD_PAYLOAD_ROW_HEIGHT + MESSAGE_CARD_PAYLOAD_PADDING : 0)
+    headerHeight + (isExpanded ? payload.length * MESSAGE_CARD_PAYLOAD_ROW_HEIGHT + MESSAGE_CARD_PAYLOAD_PADDING : 0)
 
   return {
     x: anchorX - width / 2,
-    y: anchorY - MESSAGE_CARD_HEADER_HEIGHT / 2,
+    y: anchorY - headerHeight / 2,
     width,
     height,
+    headerHeight,
     isExpanded,
   }
 }

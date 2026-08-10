@@ -2,7 +2,7 @@ import { Editor, TLArrowShape } from 'tldraw'
 import { ChevronDownIcon, ChevronUpIcon } from 'lucide-react'
 import { getMessageMeta } from './message-arrows'
 import { getMessageCardLayout } from './message-card-layout'
-import { MESSAGE_CARD_HEADER_HEIGHT, MESSAGE_TYPE_COLORS, MESSAGE_TYPE_LABELS } from './shapes-constants'
+import { MESSAGE_TYPE_COLORS, MESSAGE_TYPE_LABELS } from './shapes-constants'
 
 export function MessageCard({ editor, shape }: { editor: Editor; shape: TLArrowShape }) {
   const layout = getMessageCardLayout(editor, shape)
@@ -27,7 +27,7 @@ export function MessageCard({ editor, shape }: { editor: Editor; shape: TLArrowS
       }}
       title={MESSAGE_TYPE_LABELS[meta.messageType]}
     >
-      <div className="flex items-center justify-between px-1" style={{ height: MESSAGE_CARD_HEADER_HEIGHT - 4 }}>
+      <div className="flex items-center justify-between px-1" style={{ height: layout.headerHeight - 4 }}>
         <span
           className="flex size-6 shrink-0 items-center justify-center rounded-full text-sm font-semibold text-white"
           style={{ backgroundColor: color }}
