@@ -5,9 +5,11 @@ import {
   BrowserListener,
   OnMountListener,
   setDefaultUserPreferencesWhenNotExisting,
-  ToolBar,
   ZoomPanel,
 } from '@ddd-toolbox/shared-canvas'
+import { ToolBar } from './tool-bar'
+import { $hiddenShapesState } from './states/use-flow-play'
+import { FlowStepHighlightStyles } from './step-highlight-styles'
 import { Menubar } from './menubar/menubar'
 import { ActorShapeUtil } from './shapes/actor-shape-util'
 import { MessageArrowShapeUtil } from './shapes/message-arrow-shape-util'
@@ -50,8 +52,12 @@ export function DomainMessageFlow({ licenseKey }: { licenseKey?: string }) {
 
           editor.setStyleForNextShapes(DefaultSizeStyle, 's')
         }}
+        getShapeVisibility={(shape) => {
+          return $hiddenShapesState.get().has(shape.id) ? 'hidden' : 'inherit'
+        }}
         persistenceKey={process.env.NODE_ENV === 'development' ? 'domain-message-flow' : undefined}
       >
+        <FlowStepHighlightStyles />
         <OnMountListener defaultPageName="untitled" />
         <BrowserListener />
         <Menubar />
