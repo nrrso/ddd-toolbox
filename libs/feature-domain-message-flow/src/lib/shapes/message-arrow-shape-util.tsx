@@ -1,11 +1,11 @@
-import { ArrowShapeUtil as DefaultArrowShapeUtil, Geometry2d, Group2d, Rectangle2d, TLArrowShape } from 'tldraw'
+import { ArrowShapeUtil as DefaultArrowShapeUtil, Group2d, Rectangle2d, TLArrowShape } from 'tldraw'
 import { getMessageCardLayout } from './message-card-layout'
 import { MessageCard } from './message-card'
 import { assignInitialOrder } from './message-numbering'
 
 export class MessageArrowShapeUtil extends DefaultArrowShapeUtil {
-  override getGeometry(shape: TLArrowShape): Geometry2d {
-    const baseGeometry = super.getGeometry(shape) as Group2d
+  override getGeometry(shape: TLArrowShape): Group2d {
+    const baseGeometry = super.getGeometry(shape)
     const layout = getMessageCardLayout(this.editor, shape, baseGeometry)
     if (layout == null) return baseGeometry
 

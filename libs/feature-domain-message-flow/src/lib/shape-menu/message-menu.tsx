@@ -1,4 +1,4 @@
-import { TLArrowShape, useEditor, useReadonly, useValue } from 'tldraw'
+import { JsonObject, TLArrowShape, useEditor, useReadonly, useValue } from 'tldraw'
 import { Button, Label, Popover, PopoverAnchor, PopoverContent, Textarea } from '@ddd-toolbox/ui'
 import { cn } from '@ddd-toolbox/util'
 import { MinusIcon, PlusIcon } from 'lucide-react'
@@ -52,7 +52,7 @@ export function MessageMenu() {
 
   const meta = getMessageMeta(selectedArrow)
 
-  const updateMeta = (partialMeta: Record<string, unknown>) => {
+  const updateMeta = (partialMeta: Partial<JsonObject>) => {
     editor.updateShape({ id: selectedArrow.id, type: selectedArrow.type, meta: partialMeta })
   }
 
