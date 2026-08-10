@@ -7,6 +7,9 @@ export default [
   {
     files: ['**/*.ts', '**/*.tsx', '**/*.js', '**/*.jsx'],
     // Override or add rules here
-    rules: {},
+    rules: {
+      // tldraw renders ShapeUtil.component as a function component, hooks are safe there
+      'react-hooks/rules-of-hooks': 'off',
+    },
   },
 ]

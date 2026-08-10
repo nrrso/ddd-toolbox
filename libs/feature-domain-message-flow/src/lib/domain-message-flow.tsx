@@ -9,8 +9,19 @@ import {
   ZoomPanel,
 } from '@ddd-toolbox/shared-canvas'
 import { Menubar } from './menubar/menubar'
+import { ActorShapeUtil } from './shapes/actor-shape-util'
+import { BoundedContextShapeUtil } from './shapes/bounded-context-shape-util'
+import { SystemShapeUtil } from './shapes/system-shape-util'
+import { registerSideEffects } from './shapes/side-effects'
+import { ActorToolUtil } from './tools/actor-tool-util'
+import { BoundedContextToolUtil } from './tools/bounded-context-tool-util'
+import { SystemToolUtil } from './tools/system-tool-util'
+import { ClickedArrowToolUtil } from './tools/clicked-arrow-tool-util'
+import { NodesPanel } from './panels/nodes-panel'
+import { NodeShapeMenu } from './shape-menu'
 
 const components: TLComponents = {
+  InFrontOfTheCanvas: NodeShapeMenu,
   Toolbar: null,
   MenuPanel: null,
   NavigationPanel: null,
@@ -25,9 +36,13 @@ export function DomainMessageFlow({ licenseKey }: { licenseKey?: string }) {
     <div style={{ position: 'fixed', inset: 0 }}>
       <Tldraw
         licenseKey={licenseKey}
+        shapeUtils={[ActorShapeUtil, BoundedContextShapeUtil, SystemShapeUtil]}
+        tools={[ActorToolUtil, BoundedContextToolUtil, SystemToolUtil, ClickedArrowToolUtil]}
         components={components}
         onMount={(editor) => {
           setDefaultUserPreferencesWhenNotExisting()
+
+          registerSideEffects(editor)
 
           editor.setStyleForNextShapes(DefaultSizeStyle, 's')
         }}
@@ -36,6 +51,7 @@ export function DomainMessageFlow({ licenseKey }: { licenseKey?: string }) {
         <OnMountListener defaultPageName="untitled" />
         <BrowserListener />
         <Menubar />
+        <NodesPanel />
         <ToolBar />
         <ZoomPanel />
       </Tldraw>
