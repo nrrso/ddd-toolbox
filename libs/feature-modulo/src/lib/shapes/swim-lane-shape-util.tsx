@@ -8,6 +8,8 @@ import {
   T,
   TLBaseShape,
   TLResizeInfo,
+  createShapePropsMigrationIds,
+  createShapePropsMigrationSequence,
   resizeBox,
 } from 'tldraw'
 
@@ -15,28 +17,49 @@ const DEFAULT_WIDTH = 600
 const DEFAULT_HEIGHT = 200
 const MIN_WIDTH = 200
 const MIN_HEIGHT = 100
+const HEADER_SIZE = 32
 
 export type TLSwimLaneShape = TLBaseShape<
   'modulo-swim-lane',
   {
-    label: string
+    text: string
     w: number
     h: number
   }
 >
 
+const swimLaneVersions = createShapePropsMigrationIds('modulo-swim-lane', {
+  RenameLabelToText: 1,
+})
+
 export class SwimLaneShapeUtil extends ShapeUtil<TLSwimLaneShape> {
   static override type = 'modulo-swim-lane' as const
 
   static override props: RecordProps<TLSwimLaneShape> = {
-    label: T.string,
+    text: T.string,
     w: T.number,
     h: T.number,
   }
 
+  static override migrations = createShapePropsMigrationSequence({
+    sequence: [
+      {
+        id: swimLaneVersions.RenameLabelToText,
+        up(props) {
+          props.text = props.label
+          delete props.label
+        },
+        down(props) {
+          props.label = props.text
+          delete props.text
+        },
+      },
+    ],
+  })
+
   override getDefaultProps(): TLSwimLaneShape['props'] {
     return {
-      label: 'Organisationseinheit',
+      text: 'Organisationseinheit',
       w: DEFAULT_WIDTH,
       h: DEFAULT_HEIGHT,
     }
@@ -53,6 +76,7 @@ export class SwimLaneShapeUtil extends ShapeUtil<TLSwimLaneShape> {
 
   override component(shape: TLSwimLaneShape) {
     const isSelected = this.editor.getOnlySelectedShapeId() === shape.id
+    const labelLength = shape.props.h - 16
 
     return (
       <HTMLContainer
@@ -68,34 +92,47 @@ export class SwimLaneShapeUtil extends ShapeUtil<TLSwimLaneShape> {
         <div
           style={{
             pointerEvents: 'all',
-            display: 'flex',
-            height: 32,
-            alignItems: 'center',
-            borderBottom: '2px solid #bfdbfe',
+            position: 'relative',
+            width: HEADER_SIZE,
+            height: '100%',
+            borderRight: '2px solid #bfdbfe',
             background: 'rgba(219, 234, 254, 0.5)',
-            padding: '0 8px',
           }}
         >
-          <PlainTextLabel
-            shapeId={shape.id}
-            text={shape.props.label}
-            type={shape.type}
-            align="start"
-            verticalAlign="start"
-            font="sans"
-            fontSize={13}
-            lineHeight={1.2}
-            labelColor="#1e40af"
-            isSelected={isSelected}
-            textWidth={shape.props.w - 16}
-          />
+          {/* BPMN-style lane label: rotated to read bottom-to-top along the left edge */}
+          <div
+            style={{
+              position: 'absolute',
+              top: '50%',
+              left: '50%',
+              width: labelLength,
+              height: HEADER_SIZE,
+              transform: 'translate(-50%, -50%) rotate(-90deg)',
+              display: 'flex',
+              alignItems: 'center',
+            }}
+          >
+            <PlainTextLabel
+              shapeId={shape.id}
+              text={shape.props.text}
+              type={shape.type}
+              align="middle"
+              verticalAlign="middle"
+              font="sans"
+              fontSize={13}
+              lineHeight={1.2}
+              labelColor="#1e40af"
+              isSelected={isSelected}
+              textWidth={labelLength}
+            />
+          </div>
         </div>
       </HTMLContainer>
     )
   }
 
   override getText(shape: TLSwimLaneShape) {
-    return shape.props.label
+    return shape.props.text
   }
 
   override indicator(shape: TLSwimLaneShape) {

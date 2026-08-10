@@ -14,11 +14,13 @@ import { SubProcessCardShapeUtil } from './shapes/subprocess-card-shape-util'
 import { ControlCardShapeUtil } from './shapes/control-card-shape-util'
 import { SwimLaneShapeUtil } from './shapes/swim-lane-shape-util'
 import { NoteShapeUtil } from './shapes/note-shape-util'
+import { ActorShapeUtil } from './shapes/actor-shape-util'
 import { ActivityCardToolUtil } from './tools/activity-card-tool-util'
 import { SubProcessCardToolUtil } from './tools/subprocess-card-tool-util'
 import { ControlCardToolUtil } from './tools/control-card-tool-util'
 import { SwimLaneToolUtil } from './tools/swim-lane-tool-util'
 import { NoteToolUtil } from './tools/note-tool-util'
+import { ActorToolUtil } from './tools/actor-tool-util'
 import { CardPalette } from './panels/card-palette'
 import { RightPanel } from './panels/right-panel'
 import { LoopOverlay } from './overlays/loop-overlay'
@@ -38,9 +40,17 @@ const shapeUtils = [
   ControlCardShapeUtil,
   SwimLaneShapeUtil,
   NoteShapeUtil,
+  ActorShapeUtil,
 ]
 
-const tools = [ActivityCardToolUtil, SubProcessCardToolUtil, ControlCardToolUtil, SwimLaneToolUtil, NoteToolUtil]
+const tools = [
+  ActivityCardToolUtil,
+  SubProcessCardToolUtil,
+  ControlCardToolUtil,
+  SwimLaneToolUtil,
+  NoteToolUtil,
+  ActorToolUtil,
+]
 
 export function Modulo({ licenseKey }: { licenseKey?: string }) {
   useThemeSync()

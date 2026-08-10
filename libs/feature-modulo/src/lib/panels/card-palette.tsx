@@ -20,6 +20,7 @@ import { SubProcessCardToolUtil } from '../tools/subprocess-card-tool-util'
 import { ControlCardToolUtil } from '../tools/control-card-tool-util'
 import { SwimLaneToolUtil } from '../tools/swim-lane-tool-util'
 import { NoteToolUtil } from '../tools/note-tool-util'
+import { ActorToolUtil } from '../tools/actor-tool-util'
 
 const CONTROL_ICONS: Record<ControlType, ReactNode> = {
   [ControlType.START]: <PlayIcon size={14} />,
@@ -133,14 +134,25 @@ export const CardPalette = track(function CardPalette() {
           )}
 
           {/* Utilities */}
-          <div className="border-border/40 mt-2 border-t pt-2">
+          <div className="border-border/40 mt-2 grid grid-cols-2 gap-1 border-t pt-2">
             <PaletteButton
               icon="📝"
               label="Notiz"
               isActive={currentTool instanceof NoteToolUtil}
+              largeIcon
               onClick={() => {
                 editor.setCurrentTool('select')
                 editor.setCurrentTool(NoteToolUtil.id)
+              }}
+            />
+            <PaletteButton
+              icon="👤"
+              label="Akteur"
+              isActive={currentTool instanceof ActorToolUtil}
+              largeIcon
+              onClick={() => {
+                editor.setCurrentTool('select')
+                editor.setCurrentTool(ActorToolUtil.id)
               }}
             />
           </div>

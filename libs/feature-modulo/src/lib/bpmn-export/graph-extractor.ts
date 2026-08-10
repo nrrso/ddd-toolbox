@@ -25,7 +25,7 @@ function extractLanes(shapes: readonly TLShape[]): ProcessLane[] {
     .filter((s): s is TLSwimLaneShape => s.type === 'modulo-swim-lane')
     .map((s) => ({
       id: s.id,
-      label: s.props.label,
+      label: s.props.text,
       x: s.x,
       y: s.y,
       width: s.props.w,

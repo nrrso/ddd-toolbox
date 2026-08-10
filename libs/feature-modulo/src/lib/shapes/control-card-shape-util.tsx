@@ -81,6 +81,25 @@ export class ControlCardShapeUtil extends ShapeUtil<TLControlCardShape> {
         <span style={{ marginTop: 4, textAlign: 'center', fontSize: 11, fontWeight: 500, color: '#475569' }}>
           {label}
         </span>
+        {shape.props.notes.trim() !== '' && (
+          <span
+            style={{
+              marginTop: 2,
+              padding: '0 6px',
+              textAlign: 'center',
+              fontSize: 8,
+              lineHeight: 1.2,
+              color: '#475569',
+              opacity: 0.6,
+              display: '-webkit-box',
+              WebkitLineClamp: 1,
+              WebkitBoxOrient: 'vertical',
+              overflow: 'hidden',
+            }}
+          >
+            {shape.props.notes}
+          </span>
+        )}
       </HTMLContainer>
     )
   }

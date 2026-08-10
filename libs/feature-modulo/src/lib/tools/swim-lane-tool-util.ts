@@ -18,7 +18,7 @@ export class SwimLaneToolUtil extends PreviewPlacementOnCreateToolUtil {
 
   protected override getShapeProps(_info: Record<string, unknown>): Record<string, unknown> {
     return {
-      label: 'Organisationseinheit',
+      text: 'Organisationseinheit',
       w: SWIM_LANE_WIDTH,
       h: SWIM_LANE_HEIGHT,
     }
