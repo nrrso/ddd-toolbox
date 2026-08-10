@@ -10,6 +10,7 @@ import {
 } from '@ddd-toolbox/shared-canvas'
 import { Menubar } from './menubar/menubar'
 import { ActorShapeUtil } from './shapes/actor-shape-util'
+import { MessageArrowShapeUtil } from './shapes/message-arrow-shape-util'
 import { BoundedContextShapeUtil } from './shapes/bounded-context-shape-util'
 import { SystemShapeUtil } from './shapes/system-shape-util'
 import { registerSideEffects } from './shapes/side-effects'
@@ -41,6 +42,9 @@ export function DomainMessageFlow({ licenseKey }: { licenseKey?: string }) {
         components={components}
         onMount={(editor) => {
           setDefaultUserPreferencesWhenNotExisting()
+
+          // @ts-expect-error it's the only way to override the arrow shape util at the moment
+          editor.shapeUtils.arrow = new MessageArrowShapeUtil(editor)
 
           registerSideEffects(editor)
 

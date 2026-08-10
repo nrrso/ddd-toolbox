@@ -6,6 +6,7 @@ import { SystemShapeUtil } from './shapes/system-shape-util'
 import { ActorToolUtil } from './tools/actor-tool-util'
 import { BoundedContextToolUtil } from './tools/bounded-context-tool-util'
 import { SystemToolUtil } from './tools/system-tool-util'
+import { MessageMenu } from './shape-menu/message-menu'
 
 const NODE_SHAPE_TYPES = [ActorShapeUtil.type, BoundedContextShapeUtil.type, SystemShapeUtil.type]
 
@@ -39,6 +40,13 @@ export function NodeShapeMenu() {
   ]
 
   return (
-    <SharedShapeMenu onArrowClick={handleArrowClick} actionGroups={actionGroups} showOnShapeTypes={NODE_SHAPE_TYPES} />
+    <>
+      <SharedShapeMenu
+        onArrowClick={handleArrowClick}
+        actionGroups={actionGroups}
+        showOnShapeTypes={NODE_SHAPE_TYPES}
+      />
+      <MessageMenu />
+    </>
   )
 }
