@@ -5,6 +5,7 @@ import { EVENT_STORMING_EXAMPLE_URL } from '@ddd-toolbox/event-storming-constant
 import { BOUNDED_CONTEXT_CANVAS_EXAMPLE_URL } from '@ddd-toolbox/bounded-context-canvas-constants'
 import { MODULO_EXAMPLE_URL } from '@ddd-toolbox/modulo-constants'
 import { DOMAIN_MESSAGE_FLOW_EXAMPLE_URL } from '@ddd-toolbox/domain-message-flow-constants'
+import { CONTEXT_MAPPING_EXAMPLE_URL } from '@ddd-toolbox/context-mapping-constants'
 
 const tools = [
   {
@@ -52,7 +53,9 @@ const tools = [
     title: 'Context Mapping',
     description:
       'Define and visualize relationships between bounded contexts. Understand integration patterns and team interactions across different parts of your domain.',
-    status: 'coming-later' as const,
+    status: 'new-available' as const,
+    href: '/context-mapping',
+    exampleHref: CONTEXT_MAPPING_EXAMPLE_URL,
     icon: <Network className="h-6 w-6" />,
   },
   {

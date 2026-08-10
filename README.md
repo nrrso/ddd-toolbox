@@ -37,9 +37,9 @@ DDD Toolbox is a modern web application that provides strategic design tools for
 
 - **[Domain Message Flow](https://dddtoolbox.com/domain-message-flow)** - Model the flow of messages and events between different parts of your system. Visualize how information moves across bounded contexts.
 
-### 📋 Planned
+- **[Context Mapping](https://dddtoolbox.com/context-mapping)** - Define and visualize relationships between bounded contexts. Understand integration patterns and team interactions across different parts of your domain.
 
-- **Context Mapping** - Define and visualize relationships between bounded contexts. Understand integration patterns and team interactions across different parts of your domain.
+### 📋 Planned
 
 - **Aggregate Design Canvas** - Design and document your aggregates using a structured canvas approach. Define aggregate boundaries, invariants, and behavioral patterns.
 

@@ -1,0 +1,20 @@
+---
+import { ContextMapping as ContextMappingComponent } from '@ddd-toolbox/context-mapping'
+import Layout from '../Layout.astro'
+import LoadingScreen from '../components/LoadingScreen.astro'
+import StructuredData from '../components/structured-data.astro'
+import { AstroSeo } from '@astrolib/seo'
+
+const pageDescription =
+  'Visualize the relationships between bounded contexts using the ddd-crew context mapping notation — upstream/downstream roles, integration patterns like Open-Host Service, Anticorruption Layer, Partnership, and Shared Kernel'
+const licenseKey = import.meta.env.TLDRAW_LICENSE_KEY
+---
+
+<AstroSeo title="Context Mapping | DDD Toolbox" description={pageDescription} />
+
+<Layout>
+  <StructuredData type="software" title="Context Mapping Tool" description={pageDescription} />
+  <ContextMappingComponent client:only="react" licenseKey={licenseKey}>
+    <LoadingScreen slot="fallback" toolName="Context Mapping" />
+  </ContextMappingComponent>
+</Layout>
