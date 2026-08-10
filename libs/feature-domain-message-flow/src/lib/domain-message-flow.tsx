@@ -36,7 +36,7 @@ export function DomainMessageFlow({ licenseKey }: { licenseKey?: string }) {
   useThemeSync()
 
   return (
-    <div style={{ position: 'fixed', inset: 0 }}>
+    <div className="domain-message-flow" style={{ position: 'fixed', inset: 0 }}>
       <Tldraw
         licenseKey={licenseKey}
         shapeUtils={[ActorShapeUtil, BoundedContextShapeUtil, SystemShapeUtil, MessageArrowShapeUtil]}

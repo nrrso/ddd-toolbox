@@ -27,10 +27,14 @@ export class MessageArrowShapeUtil extends DefaultArrowShapeUtil {
   }
 
   override component(shape: TLArrowShape) {
+    const isEditing = this.editor.getEditingShapeId() === shape.id
+
+    // The card paints on top of the arrow line and renders the message name itself;
+    // the native label (hidden via CSS unless editing) takes over during edit mode.
     return (
       <>
-        <MessageCard editor={this.editor} shape={shape} />
         {super.component(shape)}
+        {!isEditing && <MessageCard editor={this.editor} shape={shape} />}
       </>
     )
   }

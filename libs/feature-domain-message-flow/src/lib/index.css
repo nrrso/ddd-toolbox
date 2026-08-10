@@ -1,1 +1,6 @@
 @source ".";
+
+/* The message card renders the name itself; the native arrow label only appears while editing. */
+.domain-message-flow .tl-arrow-label[data-isediting='false'] {
+  visibility: hidden;
+}
