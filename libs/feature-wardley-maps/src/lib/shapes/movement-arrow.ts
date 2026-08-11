@@ -1,5 +1,4 @@
 import { createShapeId, Editor, TLArrowShape, TLShapeId } from 'tldraw'
-import { NODE_HEIGHT, NODE_WIDTH } from './shapes-constants'
 
 /**
  * Creates a dashed movement arrow annotating expected evolution: tail bound to
@@ -29,7 +28,7 @@ export function createMovementArrow(editor: Editor, nodeId: TLShapeId, lengthX =
         arrowheadStart: 'none',
         arrowheadEnd: 'arrow',
         start: { x: 0, y: 0 },
-        end: { x: NODE_WIDTH / 2 + lengthX, y: -NODE_HEIGHT },
+        end: { x: nodeBounds.width / 2 + lengthX, y: -nodeBounds.height },
       },
     })
 

@@ -1,6 +1,6 @@
 import { TLShapeId } from 'tldraw'
 import { PreviewPlacementOnCreateToolUtil } from '@ddd-toolbox/shared-canvas'
-import { NODE_HEIGHT, NODE_SHAPE_TYPE, NODE_WIDTH } from '../shapes/shapes-constants'
+import { NODE_HEIGHT, NODE_MIN_WIDTH, NODE_SHAPE_TYPE } from '../shapes/shapes-constants'
 import { WardleyNodeKind } from '../shapes/node-shape-util'
 
 abstract class WardleyNodeToolUtil extends PreviewPlacementOnCreateToolUtil {
@@ -11,7 +11,7 @@ abstract class WardleyNodeToolUtil extends PreviewPlacementOnCreateToolUtil {
   }
 
   protected override getShapeSize(): { width: number; height: number } {
-    return { width: NODE_WIDTH, height: NODE_HEIGHT }
+    return { width: NODE_MIN_WIDTH, height: NODE_HEIGHT }
   }
 
   protected override getShapeProps(): Record<string, unknown> {

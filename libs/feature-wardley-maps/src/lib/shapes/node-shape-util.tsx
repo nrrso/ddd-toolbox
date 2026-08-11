@@ -1,5 +1,9 @@
 import {
+  createComputedCache,
   DefaultColorStyle,
+  DefaultFontFaces,
+  Editor,
+  FONT_FAMILIES,
   Geometry2d,
   HTMLContainer,
   PlainTextLabel,
@@ -7,13 +11,26 @@ import {
   Rectangle2d,
   ShapeUtil,
   T,
+  TEXT_PROPS,
   TLBaseShape,
   TLDefaultColorStyle,
   useDefaultColorTheme,
 } from 'tldraw'
 import { cn } from '@ddd-toolbox/util'
 import { $highlightedStage } from '../states/states'
-import { NODE_HEIGHT, NODE_SHAPE_TYPE, NODE_WIDTH, Stage, stageAtPagePoint } from './shapes-constants'
+import {
+  NODE_FONT_SIZE,
+  NODE_GLYPH_AREA_WIDTH,
+  NODE_GLYPH_CENTER_X,
+  NODE_HEIGHT,
+  NODE_LINE_HEIGHT,
+  NODE_MAX_WIDTH,
+  NODE_MIN_WIDTH,
+  NODE_SHAPE_TYPE,
+  NODE_TEXT_RIGHT_PADDING,
+  Stage,
+  stageAtPagePoint,
+} from './shapes-constants'
 
 export type WardleyNodeKind = 'user' | 'need' | 'component'
 
@@ -36,6 +53,48 @@ export const UNANSWERED = -1
 export const ASSISTANT_QUESTION_COUNT = 5
 export const EMPTY_ANSWERS: number[] = Array(ASSISTANT_QUESTION_COUNT).fill(UNANSWERED)
 
+const MIN_TEXT_WIDTH = NODE_MIN_WIDTH - NODE_GLYPH_AREA_WIDTH - NODE_TEXT_RIGHT_PADDING
+const MAX_TEXT_WIDTH = NODE_MAX_WIDTH - NODE_GLYPH_AREA_WIDTH - NODE_TEXT_RIGHT_PADDING
+/** Breathing room above+below the label; keeps a single-line pill at NODE_HEIGHT. */
+const VERTICAL_PADDING = NODE_HEIGHT - Math.ceil(NODE_FONT_SIZE * NODE_LINE_HEIGHT)
+
+interface NodeSize {
+  width: number
+  height: number
+  textWidth: number
+}
+
+const DEFAULT_NODE_SIZE: NodeSize = { width: NODE_MIN_WIDTH, height: NODE_HEIGHT, textWidth: MIN_TEXT_WIDTH }
+
+function measureNodeSize(editor: Editor, text: string): NodeSize {
+  const measured = editor.textMeasure.measureText(text || ' ', {
+    ...TEXT_PROPS,
+    fontFamily: FONT_FAMILIES.draw,
+    fontSize: NODE_FONT_SIZE,
+    lineHeight: NODE_LINE_HEIGHT,
+    maxWidth: MAX_TEXT_WIDTH,
+  })
+  // +1 because measurement floors fractional widths — without it the rendered
+  // label can wrap one word earlier than the measured one did
+  const textWidth = Math.min(Math.max(Math.ceil(measured.w) + 1, MIN_TEXT_WIDTH), MAX_TEXT_WIDTH)
+  const textHeight = Math.max(Math.ceil(measured.h), Math.ceil(NODE_FONT_SIZE * NODE_LINE_HEIGHT))
+  return {
+    width: NODE_GLYPH_AREA_WIDTH + textWidth + NODE_TEXT_RIGHT_PADDING,
+    height: Math.max(NODE_HEIGHT, textHeight + VERTICAL_PADDING),
+    textWidth,
+  }
+}
+
+const nodeSizeCache = createComputedCache(
+  'wardley node size',
+  (editor: Editor, shape: TLWardleyNodeShape) => {
+    // re-measure once the draw font finishes loading
+    editor.fonts.trackFontsForShape(shape)
+    return measureNodeSize(editor, shape.props.text)
+  },
+  { areRecordsEqual: (a, b) => a.props === b.props },
+)
+
 /**
  * Users, user needs, and components are all the same shape (Wardley: "components
  * and needs are the same thing") — a small circle with a label, distinguished
@@ -57,8 +116,22 @@ export class WardleyNodeShapeUtil extends ShapeUtil<TLWardleyNodeShape> {
     return { text: '', color: 'black', kind: 'component', stage: '', placed: false, answers: [...EMPTY_ANSWERS] }
   }
 
-  override getGeometry(): Geometry2d {
-    return new Rectangle2d({ width: NODE_WIDTH, height: NODE_HEIGHT, isFilled: true, isLabel: false })
+  getNodeSize(shape: TLWardleyNodeShape): NodeSize {
+    return nodeSizeCache.get(this.editor, shape.id) ?? DEFAULT_NODE_SIZE
+  }
+
+  /** The glyph circle is the node's semantic point on the map (page space). */
+  glyphPageCenter(shape: TLWardleyNodeShape): { x: number; y: number } {
+    return { x: shape.x + NODE_GLYPH_CENTER_X, y: shape.y + this.getNodeSize(shape).height / 2 }
+  }
+
+  override getGeometry(shape: TLWardleyNodeShape): Geometry2d {
+    const { width, height } = this.getNodeSize(shape)
+    return new Rectangle2d({ width, height, isFilled: true, isLabel: false })
+  }
+
+  override getFontFaces() {
+    return [DefaultFontFaces.tldraw_draw.normal.normal]
   }
 
   override hideSelectionBoundsFg(): boolean {
@@ -79,7 +152,8 @@ export class WardleyNodeShapeUtil extends ShapeUtil<TLWardleyNodeShape> {
 
   override onTranslate(_initial: TLWardleyNodeShape, current: TLWardleyNodeShape) {
     if (current.props.kind === 'user') return
-    $highlightedStage.set(stageAtPagePoint(current.x + NODE_WIDTH / 2, current.y + NODE_HEIGHT / 2))
+    const glyph = this.glyphPageCenter(current)
+    $highlightedStage.set(stageAtPagePoint(glyph.x, glyph.y))
   }
 
   override onTranslateEnd(_initial: TLWardleyNodeShape, current: TLWardleyNodeShape) {
@@ -87,7 +161,8 @@ export class WardleyNodeShapeUtil extends ShapeUtil<TLWardleyNodeShape> {
 
     if (current.props.kind === 'user') return
 
-    const stage = stageAtPagePoint(current.x + NODE_WIDTH / 2, current.y + NODE_HEIGHT / 2)
+    const glyph = this.glyphPageCenter(current)
+    const stage = stageAtPagePoint(glyph.x, glyph.y)
     if (stage != null && (stage !== current.props.stage || !current.props.placed)) {
       // Dropping a component on the map is an evolution claim: record the stage
       // and clear the unplaced flag.
@@ -105,19 +180,20 @@ export class WardleyNodeShapeUtil extends ShapeUtil<TLWardleyNodeShape> {
 
     const color = theme[shape.props.color].fill
     const isUnplaced = shape.props.kind !== 'user' && !shape.props.placed && shape.props.stage === ''
+    const { width, height, textWidth } = this.getNodeSize(shape)
 
     return (
       <HTMLContainer
         className={cn('flex items-center', isUnplaced && 'wardley-unplaced')}
         style={{
           pointerEvents: 'all',
-          width: NODE_WIDTH,
-          height: NODE_HEIGHT,
+          width,
+          height,
           borderRadius: 8,
           border: isUnplaced ? `1.5px dashed ${color}` : 'none',
         }}
       >
-        <div className="flex shrink-0 items-center justify-center" style={{ width: 34, height: NODE_HEIGHT }}>
+        <div className="flex shrink-0 items-center justify-center" style={{ width: NODE_GLYPH_AREA_WIDTH, height }}>
           <NodeGlyph kind={shape.props.kind} color={color} />
         </div>
         {/* PlainTextLabel positions absolutely — scope it to the area right of the glyph */}
@@ -129,11 +205,11 @@ export class WardleyNodeShapeUtil extends ShapeUtil<TLWardleyNodeShape> {
             align="start"
             verticalAlign="middle"
             font="draw"
-            fontSize={16}
+            fontSize={NODE_FONT_SIZE}
             labelColor={color}
-            lineHeight={1.1}
+            lineHeight={NODE_LINE_HEIGHT}
             isSelected={isSelected}
-            textWidth={NODE_WIDTH - 44}
+            textWidth={textWidth}
           />
         </div>
       </HTMLContainer>
@@ -141,7 +217,8 @@ export class WardleyNodeShapeUtil extends ShapeUtil<TLWardleyNodeShape> {
   }
 
   override indicator(shape: TLWardleyNodeShape) {
-    return <rect width={NODE_WIDTH} height={NODE_HEIGHT} rx={8} />
+    const { width, height } = this.getNodeSize(shape)
+    return <rect width={width} height={height} rx={8} />
   }
 }
 

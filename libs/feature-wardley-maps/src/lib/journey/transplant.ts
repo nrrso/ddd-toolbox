@@ -1,18 +1,20 @@
 import { Editor, TLArrowShape, TLShapeId, TLShapePartial } from 'tldraw'
 import {
-  NODE_HEIGHT,
-  NODE_WIDTH,
+  NODE_GLYPH_CENTER_X,
   PLOT_BOTTOM,
   PLOT_LEFT,
   PLOT_RIGHT,
   PLOT_TOP,
-  TRAY_CENTER_X,
+  TRAY_NODE_X,
   stageCenterX,
 } from '../shapes/shapes-constants'
 import { TLWardleyNodeShape } from '../shapes/node-shape-util'
 import { getConnectionEnds, getConnectionRole } from '../shapes/connection-shape-util'
 import { getWardleyNodes } from './placement'
 import { goToMap } from '../shapes/initialize-template'
+
+/** Horizontal spread between nodes fanned out around a shared landing spot. */
+const FAN_SPACING = 110
 
 export interface TransplantResult {
   ok: boolean
@@ -89,17 +91,18 @@ export function buildTheMap(editor: Editor): TransplantResult {
 
   const targets = nodes.map((node) => {
     const depth = depths.get(node.id) ?? 0
-    const y = PLOT_TOP + 40 + depth * rowHeight - NODE_HEIGHT / 2
+    // node positions anchor on the glyph circle, not the (text-dependent) pill center
+    const y = PLOT_TOP + 40 + depth * rowHeight - editor.getShapeGeometry(node).bounds.height / 2
 
     let x: number
     if (node.props.kind === 'user') {
       // anchors spread evenly across the top
       const index = users.indexOf(node)
-      x = PLOT_LEFT + ((index + 1) * plotWidth) / (users.length + 1) - NODE_WIDTH / 2
+      x = PLOT_LEFT + ((index + 1) * plotWidth) / (users.length + 1) - NODE_GLYPH_CENTER_X
     } else if (node.props.stage !== '') {
-      x = stageCenterX(node.props.stage) - NODE_WIDTH / 2
+      x = stageCenterX(node.props.stage) - NODE_GLYPH_CENTER_X
     } else {
-      x = TRAY_CENTER_X - NODE_WIDTH / 2
+      x = TRAY_NODE_X
       unplacedCount += 1
     }
 
@@ -125,7 +128,7 @@ export function buildTheMap(editor: Editor): TransplantResult {
   for (const group of collisionGroups.values()) {
     group.sort((a, b) => a.node.x - b.node.x)
     group.forEach((target, index) => {
-      const offset = (index - (group.length - 1) / 2) * (NODE_WIDTH / 2 + 20)
+      const offset = (index - (group.length - 1) / 2) * FAN_SPACING
       const stagger = group.length > 1 ? (index % 2 === 0 ? -1 : 1) * 26 : 0
       positionPartials.push({
         id: target.node.id,

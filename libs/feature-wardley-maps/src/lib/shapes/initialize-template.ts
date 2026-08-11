@@ -9,7 +9,19 @@ import { getZoneBounds, JOURNEY_STEPS, ZONE_WIDTH } from '../journey/zones-const
  */
 export function initializeTemplate(editor: Editor) {
   const existingShapes = editor.getCurrentPageShapes()
-  if (existingShapes.some((shape) => shape.type === FRAME_SHAPE_TYPE)) {
+  const frame = existingShapes.find((shape) => shape.type === FRAME_SHAPE_TYPE)
+  if (frame) {
+    // Documents saved before a frame-geometry change carry the old size; the
+    // frame SVG always draws from the current constants, so keep them in sync.
+    const props = frame.props as { w: number; h: number }
+    if (props.w !== FRAME_WIDTH || props.h !== FRAME_HEIGHT) {
+      editor.run(
+        () => {
+          editor.updateShape({ id: frame.id, type: frame.type, props: { w: FRAME_WIDTH, h: FRAME_HEIGHT } })
+        },
+        { ignoreShapeLock: true, history: 'ignore' },
+      )
+    }
     return
   }
 

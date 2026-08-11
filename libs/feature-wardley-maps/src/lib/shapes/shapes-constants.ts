@@ -13,11 +13,11 @@ export const STAGE_LABELS: Record<Stage, string> = {
 // below is relative to the frame origin, which makes it also absolute.
 // ---------------------------------------------------------------------------
 
-export const FRAME_WIDTH = 1800
+export const FRAME_WIDTH = 1970
 export const FRAME_HEIGHT = 1150
 
 /** Hatched parking strip for components whose evolution is not yet decided. */
-export const TRAY_WIDTH = 170
+export const TRAY_WIDTH = 340
 
 export const PLOT_LEFT = TRAY_WIDTH
 export const PLOT_TOP = 70
@@ -26,8 +26,18 @@ export const PLOT_BOTTOM = FRAME_HEIGHT - 90
 
 export const STAGE_WIDTH = (PLOT_RIGHT - PLOT_LEFT) / STAGES.length
 
-export const NODE_WIDTH = 176
+// Node pills hug their label: width grows with the text up to NODE_MAX_WIDTH,
+// then the label wraps and the pill grows downward. The glyph stays at the left
+// edge — its center is the node's semantic point for stage placement, so text
+// length never changes a component's recorded evolution.
 export const NODE_HEIGHT = 36
+export const NODE_MIN_WIDTH = 120
+export const NODE_MAX_WIDTH = 280
+export const NODE_GLYPH_AREA_WIDTH = 34
+export const NODE_GLYPH_CENTER_X = NODE_GLYPH_AREA_WIDTH / 2
+export const NODE_TEXT_RIGHT_PADDING = 10
+export const NODE_FONT_SIZE = 16
+export const NODE_LINE_HEIGHT = 1.1
 
 export const ATTRIBUTION_TEXT = 'Wardley Mapping by Simon Wardley · Canvas by Ben Mosior — CC BY-SA 4.0'
 
@@ -54,7 +64,8 @@ export function stageBoundaryX(earlier: Stage, later: Stage): number {
   return PLOT_LEFT + STAGE_WIDTH * rightIndex
 }
 
-export const TRAY_CENTER_X = TRAY_WIDTH / 2
+/** Left edge for node pills parked in the tray (glyphs align in one column). */
+export const TRAY_NODE_X = 32
 
 export const NODE_SHAPE_TYPE = 'wardley-node'
 export const FRAME_SHAPE_TYPE = 'wardley-frame'

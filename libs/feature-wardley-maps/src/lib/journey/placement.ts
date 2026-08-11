@@ -1,5 +1,5 @@
 import { Box, Editor, TLShapeId } from 'tldraw'
-import { NODE_SHAPE_TYPE, NODE_WIDTH, STAGES, stageBoundaryX, stageCenterX } from '../shapes/shapes-constants'
+import { NODE_GLYPH_CENTER_X, NODE_SHAPE_TYPE, STAGES, stageBoundaryX, stageCenterX } from '../shapes/shapes-constants'
 import { TLWardleyNodeShape } from '../shapes/node-shape-util'
 import { createMovementArrow } from '../shapes/movement-arrow'
 
@@ -26,7 +26,7 @@ export function placeNodeAtStage(editor: Editor, nodeId: TLShapeId, stageIndex: 
     type: node.type,
     props: { stage, placed: true },
   })
-  editor.animateShapes([{ id: node.id, type: node.type, x: stageCenterX(stage) - NODE_WIDTH / 2 }], {
+  editor.animateShapes([{ id: node.id, type: node.type, x: stageCenterX(stage) - NODE_GLYPH_CENTER_X }], {
     animation: { duration: 400 },
   })
 }
@@ -49,7 +49,7 @@ export function placeNodeAtBoundary(editor: Editor, nodeId: TLShapeId, earlierIn
     type: node.type,
     props: { stage: earlier, placed: true },
   })
-  editor.animateShapes([{ id: node.id, type: node.type, x: stageBoundaryX(earlier, later) - NODE_WIDTH / 2 }], {
+  editor.animateShapes([{ id: node.id, type: node.type, x: stageBoundaryX(earlier, later) - NODE_GLYPH_CENTER_X }], {
     animation: { duration: 400 },
   })
   createMovementArrow(editor, node.id)
