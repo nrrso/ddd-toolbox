@@ -1,11 +1,12 @@
 import { ToolCard } from './tool-card'
-import { ArrowUpDown, BarChart3, Blocks, FileText, MessageSquare, Network, Zap } from 'lucide-react'
+import { ArrowUpDown, BarChart3, Blocks, FileText, Map, MessageSquare, Network, Zap } from 'lucide-react'
 import { DOMAIN_STORYTELLING_EXAMPLE_URL } from '@ddd-toolbox/domain-storytelling-constants'
 import { EVENT_STORMING_EXAMPLE_URL } from '@ddd-toolbox/event-storming-constants'
 import { BOUNDED_CONTEXT_CANVAS_EXAMPLE_URL } from '@ddd-toolbox/bounded-context-canvas-constants'
 import { MODULO_EXAMPLE_URL } from '@ddd-toolbox/modulo-constants'
 import { DOMAIN_MESSAGE_FLOW_EXAMPLE_URL } from '@ddd-toolbox/domain-message-flow-constants'
 import { CONTEXT_MAPPING_EXAMPLE_URL } from '@ddd-toolbox/context-mapping-constants'
+import { WARDLEY_MAPS_EXAMPLE_URL } from '@ddd-toolbox/wardley-maps-constants'
 
 const tools = [
   {
@@ -57,6 +58,16 @@ const tools = [
     href: '/context-mapping',
     exampleHref: CONTEXT_MAPPING_EXAMPLE_URL,
     icon: <Network className="h-6 w-6" />,
+  },
+  {
+    id: 'wardley-maps',
+    title: 'Wardley Maps',
+    description:
+      'Map your value chain against evolution to see where to invest, build, or buy. A guided journey from user needs to strategic insight, with an evolution assistant to help place every component.',
+    status: 'new-available' as const,
+    href: '/wardley-maps',
+    exampleHref: WARDLEY_MAPS_EXAMPLE_URL,
+    icon: <Map className="h-6 w-6" />,
   },
   {
     id: 'aggregate-design-canvas',

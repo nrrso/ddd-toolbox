@@ -1,0 +1,20 @@
+---
+import { WardleyMaps as WardleyMapsComponent } from '@ddd-toolbox/wardley-maps'
+import Layout from '../Layout.astro'
+import LoadingScreen from '../components/LoadingScreen.astro'
+import StructuredData from '../components/structured-data.astro'
+import { AstroSeo } from '@astrolib/seo'
+
+const pageDescription =
+  'Map your value chain against evolution to see where to invest, build, or buy. A guided journey from purpose and user needs to a full Wardley Map, with an evolution assistant based on Simon Wardley’s cheat sheet'
+const licenseKey = import.meta.env.TLDRAW_LICENSE_KEY
+---
+
+<AstroSeo title="Wardley Maps | DDD Toolbox" description={pageDescription} />
+
+<Layout>
+  <StructuredData type="software" title="Wardley Maps Tool" description={pageDescription} />
+  <WardleyMapsComponent client:only="react" licenseKey={licenseKey}>
+    <LoadingScreen slot="fallback" toolName="Wardley Maps" />
+  </WardleyMapsComponent>
+</Layout>

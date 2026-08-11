@@ -50,9 +50,11 @@ export interface AppMenuProps {
   newDocument: () => void
   newDocumentLabel?: string
   exampleHref?: string
+  /** Tool-specific menu entries (e.g. credits), rendered in the last group */
+  children?: React.ReactNode
 }
 
-export function AppMenu({ newDocument, newDocumentLabel = 'New document', exampleHref }: AppMenuProps) {
+export function AppMenu({ newDocument, newDocumentLabel = 'New document', exampleHref, children }: AppMenuProps) {
   const editor = useEditor()
   const gridModeActivated = useValue('grid mode activated', () => editor.getInstanceState().isGridMode, [])
   const isReadonlyMode = useReadonly()
@@ -311,6 +313,7 @@ export function AppMenu({ newDocument, newDocumentLabel = 'New document', exampl
                 </a>
               </DropdownMenuItem>
             )}
+            {children}
             <DropdownMenuItem asChild>
               <a href="https://github.com/poulainpi/ddd-toolbox" target="_blank" rel="noopener noreferrer">
                 <GithubIcon />

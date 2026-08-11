@@ -30,7 +30,9 @@
       "@ddd-toolbox/shared-canvas": ["libs/shared-canvas/src/index.ts"],
       "@ddd-toolbox/ui": ["libs/ui/src/index.ts"],
       "@ddd-toolbox/ui-loadable-icon": ["libs/ui/src/loadable-icon-index.ts"],
-      "@ddd-toolbox/util": ["libs/util/src/index.ts"]
+      "@ddd-toolbox/util": ["libs/util/src/index.ts"],
+      "@ddd-toolbox/wardley-maps": ["libs/feature-wardley-maps/src/index.ts"],
+      "@ddd-toolbox/wardley-maps-constants": ["libs/feature-wardley-maps/src/constants-index.ts"]
     }
   },
   "exclude": ["node_modules", "tmp"]
