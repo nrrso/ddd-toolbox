@@ -1,0 +1,9 @@
+{
+  "name": "feature-visual-roadmap",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/feature-visual-roadmap/src",
+  "projectType": "library",
+  "tags": [],
+  "// targets": "to see all targets run: nx show project feature-visual-roadmap --web",
+  "targets": {}
+}

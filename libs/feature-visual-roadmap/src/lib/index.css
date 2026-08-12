@@ -1,0 +1,36 @@
+@source ".";
+
+/* Unplaced idea cards gently pulse until they land on the frame */
+@keyframes roadmap-unplaced-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+
+.roadmap-unplaced {
+  animation: roadmap-unplaced-pulse 2s ease-in-out infinite;
+}
+
+/* Always-visible scrollbar in the placement assistant: macOS overlay scrollbars
+   hide until scrolled, which makes the question list look unscrollable. */
+.roadmap-assistant-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border, rgba(128, 128, 128, 0.5)) transparent;
+}
+
+.roadmap-assistant-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+
+.roadmap-assistant-scroll::-webkit-scrollbar-thumb {
+  background-color: var(--color-border, rgba(128, 128, 128, 0.5));
+  border-radius: 4px;
+}
+
+.roadmap-assistant-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}

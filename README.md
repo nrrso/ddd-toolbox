@@ -41,6 +41,8 @@ DDD Toolbox is a modern web application that provides strategic design tools for
 
 - **[Wardley Maps](https://dddtoolbox.com/wardley-maps)** - Map your value chain against evolution to see where to invest, build, or buy. A guided six-step journey (after Ben Mosior's Wardley Mapping Canvas) with an evolution assistant based on Simon Wardley's cheat sheet.
 
+- **[Visual Roadmap](https://dddtoolbox.com/visual-roadmap)** - Organize ideas into a coherent plan on a time × reality matrix (after Zsolt Viczián's visual-roadmap technique). Brainstorm, place each idea with a guided assistant, connect dependencies, and export a Now/Next/Later markdown roadmap.
+
 ### 📋 Planned
 
 - **Aggregate Design Canvas** - Design and document your aggregates using a structured canvas approach. Define aggregate boundaries, invariants, and behavioral patterns.

@@ -1,5 +1,5 @@
 import { ToolCard } from './tool-card'
-import { ArrowUpDown, BarChart3, Blocks, FileText, Map, MessageSquare, Network, Zap } from 'lucide-react'
+import { ArrowUpDown, BarChart3, Blocks, FileText, Map, MessageSquare, Network, Route, Zap } from 'lucide-react'
 import { DOMAIN_STORYTELLING_EXAMPLE_URL } from '@ddd-toolbox/domain-storytelling-constants'
 import { EVENT_STORMING_EXAMPLE_URL } from '@ddd-toolbox/event-storming-constants'
 import { BOUNDED_CONTEXT_CANVAS_EXAMPLE_URL } from '@ddd-toolbox/bounded-context-canvas-constants'
@@ -7,6 +7,7 @@ import { MODULO_EXAMPLE_URL } from '@ddd-toolbox/modulo-constants'
 import { DOMAIN_MESSAGE_FLOW_EXAMPLE_URL } from '@ddd-toolbox/domain-message-flow-constants'
 import { CONTEXT_MAPPING_EXAMPLE_URL } from '@ddd-toolbox/context-mapping-constants'
 import { WARDLEY_MAPS_EXAMPLE_URL } from '@ddd-toolbox/wardley-maps-constants'
+import { VISUAL_ROADMAP_EXAMPLE_URL } from '@ddd-toolbox/visual-roadmap-constants'
 
 const tools = [
   {
@@ -68,6 +69,16 @@ const tools = [
     href: '/wardley-maps',
     exampleHref: WARDLEY_MAPS_EXAMPLE_URL,
     icon: <Map className="h-6 w-6" />,
+  },
+  {
+    id: 'visual-roadmap',
+    title: 'Visual Roadmap',
+    description:
+      'Organize ideas into a coherent plan on a time × reality matrix. Brainstorm, place each idea with a guided assistant, connect dependencies, and export a Now/Next/Later roadmap.',
+    status: 'new-available' as const,
+    href: '/visual-roadmap',
+    exampleHref: VISUAL_ROADMAP_EXAMPLE_URL,
+    icon: <Route className="h-6 w-6" />,
   },
   {
     id: 'aggregate-design-canvas',

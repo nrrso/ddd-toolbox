@@ -1,0 +1,20 @@
+---
+import { VisualRoadmap as VisualRoadmapComponent } from '@ddd-toolbox/visual-roadmap'
+import Layout from '../Layout.astro'
+import LoadingScreen from '../components/LoadingScreen.astro'
+import StructuredData from '../components/structured-data.astro'
+import { AstroSeo } from '@astrolib/seo'
+
+const pageDescription =
+  'Organize your ideas into a coherent plan on a time × reality matrix. A guided journey from brainstorm to shareable roadmap, with a placement assistant and a Now/Next/Later markdown export'
+const licenseKey = import.meta.env.TLDRAW_LICENSE_KEY
+---
+
+<AstroSeo title="Visual Roadmap | DDD Toolbox" description={pageDescription} />
+
+<Layout>
+  <StructuredData type="software" title="Visual Roadmap Tool" description={pageDescription} />
+  <VisualRoadmapComponent client:only="react" licenseKey={licenseKey}>
+    <LoadingScreen slot="fallback" toolName="Visual Roadmap" />
+  </VisualRoadmapComponent>
+</Layout>
